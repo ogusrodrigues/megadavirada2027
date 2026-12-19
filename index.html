@@ -23,18 +23,28 @@ button,input{font:inherit}button{cursor:pointer}:focus-visible{outline:3px solid
 <body>
 
 <style>
-header{background:radial-gradient(ellipse at 70% 20%,#1d5fc4 0,#0b3a7a 45%,#061a3a 100%);color:#fff;position:relative;overflow:hidden}
-header .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center;padding-block:26px 30px;position:relative;z-index:1}
-header .tag{display:inline-block;background:var(--gold);color:#062014;font-weight:700;border-radius:20px;padding:3px 12px;font-size:14px}
-header h1{font-size:clamp(42px,7.5vw,70px);margin:12px 0 8px;letter-spacing:-.5px}
-header h1 b{display:block;color:var(--mint);font-weight:800}
-header p{margin:0;color:#cfe0f5;max-width:44ch}
-.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px}
-.facts div{font-size:14px;color:#cfe0f5}.facts strong{display:block;font:700 26px/1 "Barlow Condensed",Barlow,sans-serif;color:#fff}
-.prazo{margin-top:16px;display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center;background:#ffffff1a;border:1.5px dashed var(--mint);border-radius:12px;padding:8px 14px;font-weight:600}
-.prazo strong{font:800 22px "Barlow Condensed",Barlow,sans-serif;color:var(--mint)}
+header{background:radial-gradient(ellipse at 45% 25%,#1aa774 0,#0b6b52 32%,#0b3a7a 72%,#061a3a 100%);color:#fff;position:relative;overflow:hidden;isolation:isolate}
+#fogos,.chuva{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:center;padding-block:26px 30px;position:relative;z-index:1}
+header .tag{display:inline-block;background:#ffffff1f;border:1px solid #ffe08a88;color:#ffe9a8;font-weight:700;border-radius:20px;padding:3px 12px;font-size:14px}
+.titulo{margin:14px 0 4px;font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:800;line-height:.88;text-transform:uppercase}
+.titulo small{display:block;font:700 clamp(22px,3.6vw,32px)/1 Barlow,sans-serif;text-transform:none;color:#fff;margin-bottom:6px;letter-spacing:.5px}
+.gold{position:relative;display:inline-block;isolation:isolate;color:transparent}
+.gold::before,.gold::after{content:attr(data-t);position:absolute;inset:0}
+.gold::before{z-index:-1;color:#7a4c00;text-shadow:1px 1px 0 #9a6400,2px 2px 0 #8f5c00,3px 3px 0 #7a4c00,4px 4px 0 #6b4200,5px 5px 0 #5c3800,0 12px 22px #000b}
+.gold::after{background:linear-gradient(180deg,#fffbe0 0%,#ffe27a 26%,#f2b81f 50%,#b97800 66%,#ffd75a 84%,#fff1b0 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mega{font-size:clamp(64px,12vw,124px);letter-spacing:1px}
+.linha2{display:flex;align-items:flex-end;gap:6px}
+.da{font-size:clamp(30px,5vw,52px);text-transform:lowercase;margin-bottom:.32em}
+.virada{font-size:clamp(54px,10vw,104px)}
+.fita{display:inline-block;white-space:nowrap;margin:10px 0 0 18px;padding:7px 26px;font:700 clamp(10px,2.6vw,16px)/1.2 Barlow,sans-serif;font-style:italic;text-transform:uppercase;letter-spacing:.4px;color:#fff;background:linear-gradient(180deg,#f7d46a,#c98d0c 55%,#a86f00);clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%);transform:rotate(-3deg);text-shadow:0 1px 2px #5c3800}
+header p{margin:14px 0 0;color:#e1efe9;max-width:44ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px}
+.facts div{font-size:14px;color:#d6ebe2}.facts strong{display:block;font:700 26px/1 "Barlow Condensed",Barlow,sans-serif;color:#ffe27a}
+.prazo{margin-top:14px;display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center;background:#0006;border:1.5px dashed #ffe27a;border-radius:12px;padding:8px 14px;font-weight:600}
+.prazo strong{font:800 22px "Barlow Condensed",Barlow,sans-serif;color:#ffe27a}
 .palco{position:relative}
-.palco svg{width:100%;height:auto;display:block;max-height:340px}
+.palco svg{width:100%;height:auto;display:block;max-height:330px}
 .spin{transform-origin:150px 120px;animation:gira 5s linear infinite}
 .gaiola{transform-origin:150px 120px;animation:gaiola 2.5s ease-in-out infinite alternate}
 .queda{animation:queda 3.2s cubic-bezier(.5,0,.6,1) infinite}
@@ -46,21 +56,25 @@ header p{margin:0;color:#cfe0f5;max-width:44ch}
 .sorteadas span{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:800 22px "Barlow Condensed",Barlow,sans-serif;color:#062014;background:radial-gradient(circle at 32% 28%,#fff 0 14%,var(--mint) 46%,#12a37a 100%);box-shadow:0 6px 14px #0006;transform:scale(0);animation:pop .5s cubic-bezier(.3,1.6,.6,1) forwards}
 .sorteadas span:nth-child(even){background:radial-gradient(circle at 32% 28%,#fff 0 14%,#9cc8ff 46%,#1565d8 100%);color:#061a3a}
 @keyframes pop{to{transform:scale(1)}}
-.fogo{position:absolute;width:150px;height:150px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#fff 0 2px,transparent 3px) 50% 0/6px 6px no-repeat,repeating-conic-gradient(from 0deg,var(--c) 0 3deg,transparent 3deg 22.5deg);-webkit-mask:radial-gradient(circle,transparent 0 30%,#000 31% 50%,transparent 51%);mask:radial-gradient(circle,transparent 0 30%,#000 31% 50%,transparent 51%);opacity:0;animation:fogo 3.4s ease-out infinite}
-@keyframes fogo{0%{transform:scale(.2);opacity:0}12%{opacity:1}60%{transform:scale(1.15);opacity:0}100%{opacity:0}}
-.ceu i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.6}
-@media(max-width:760px){header .wrap{grid-template-columns:1fr}.palco svg{max-height:230px}}
+.moeda{position:absolute;top:-60px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6c4 0 10%,#ffd54a 35%,#c98d0c 75%,#8f5c00 100%);box-shadow:inset 0 0 0 3px #f7d46a99,0 4px 10px #0006;animation:cai linear infinite}
+.moeda::after{content:"$";position:absolute;inset:0;display:grid;place-items:center;font:800 60% "Barlow Condensed",sans-serif;color:#a86f00}
+.bilhete{position:absolute;top:-80px;width:34px;height:52px;border-radius:3px;background:linear-gradient(#12a37a 0 22%,#fff 22%);box-shadow:0 4px 10px #0005;animation:cai linear infinite}
+.bilhete::after{content:"";position:absolute;left:5px;right:5px;top:18px;bottom:6px;background:repeating-linear-gradient(#cfe3da 0 2px,transparent 2px 6px)}
+@keyframes cai{0%{transform:translateY(0) rotate(0) scaleX(1)}50%{transform:translateY(45vh) rotate(180deg) scaleX(.35)}100%{transform:translateY(105vh) rotate(360deg) scaleX(1)}}
+@media(max-width:760px){header .wrap{grid-template-columns:1fr}.palco svg{max-height:220px}}
 </style>
 <header>
-  <div class="ceu" aria-hidden="true" id="ceu"></div>
-  <div class="fogo" aria-hidden="true" style="--c:var(--mint);left:4%;top:8%"></div>
-  <div class="fogo" aria-hidden="true" style="--c:#9cc8ff;right:6%;top:4%;animation-delay:1.1s;width:120px;height:120px"></div>
-  <div class="fogo" aria-hidden="true" style="--c:var(--gold);left:46%;bottom:6%;animation-delay:2.2s;width:110px;height:110px"></div>
+  <canvas id="fogos" aria-hidden="true"></canvas>
+  <div class="chuva" aria-hidden="true" id="chuva"></div>
   <div class="wrap">
     <div>
-      <span class="tag">Virada 2026 → 2027 · sorteio 1º de janeiro</span>
-      <h1>Bolão da<b>Mega da Virada</b></h1>
-      <p>Marque suas dezenas, escolha as cotas e entre na roda. Quanto mais gente, mais dezenas no nosso bilhete.</p>
+      <span class="tag">Réveillon 2026 → 2027 · sorteio 1º de janeiro</span>
+      <h1 class="titulo">
+        <small>Bolão da</small>
+        <span class="gold mega" data-t="Mega">Mega</span>
+        <span class="linha2"><span class="gold da" data-t="da">da</span><span class="gold virada" data-t="Virada">Virada</span></span>
+      </h1>
+      <span class="fita">Quanto mais gente, mais dezenas no bilhete</span>
       <div class="facts">
         <div><strong>R$ 18</strong>por cota</div>
         <div><strong>R$ 1 bi</strong>prêmio estimado</div>
@@ -336,7 +350,33 @@ $('sorteadas').innerHTML=sorte.sort((a,b)=>a-b).map((n,i)=>`<span style="animati
 $('bolaQ').textContent=pad(sorte[0]);
 const cores=['#8ff0c4','#9cc8ff','#7ed957','#ffffff','#5fd3a8'];
 $('globo').innerHTML=Array.from({length:16},(_,i)=>{const ang=i*2.39996,r=Math.sqrt((i+.6)/16)*72,x=150+Math.cos(ang)*r,y=120+Math.sin(ang)*r;return`<g><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="11" fill="${cores[i%5]}"/><text x="${x.toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="middle" font-family="Barlow Condensed" font-weight="800" font-size="11" fill="#062014">${pad(1+((i*17)%60))}</text></g>`}).join('');
-$('ceu').innerHTML=Array.from({length:40},(_,i)=>`<i style="left:${(i*37)%100}%;top:${(i*53)%100}%"></i>`).join('');
+/* moedas e bilhetes caindo */
+$('chuva').innerHTML=Array.from({length:14},(_,i)=>{const x=(i*29+7)%100,d=(6+(i*7)%7).toFixed(1),dl=(-(i*1.3)%9).toFixed(1);
+  return i%4===3?`<div class="bilhete" style="left:${x}%;animation-duration:${(+d+3)}s;animation-delay:${dl}s;opacity:.8"></div>`
+  :`<div class="moeda" style="left:${x}%;width:${22+(i*5)%22}px;height:${22+(i*5)%22}px;animation-duration:${d}s;animation-delay:${dl}s"></div>`}).join('');
+
+/* fogos de artifício */
+{
+  const cv=$('fogos'),cx=cv.getContext('2d'),calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cores=['#ffe27a','#fff6c4','#8ff0c4','#7ed957','#9cc8ff','#ffffff','#f2b81f'];
+  let W=0,H=0,dpr=1,fog=[],part=[],t=0,vivo=true;
+  const ajusta=()=>{dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)};
+  const fogosRO=new ResizeObserver(ajusta);fogosRO.observe(cv);ajusta();
+  const lanca=()=>fog.push({x:W*(.08+Math.random()*.84),y:H,vy:-(H*.012+Math.random()*H*.006),alvo:H*(.1+Math.random()*.35),c:cores[Math.floor(Math.random()*cores.length)]});
+  const explode=f=>{const n=50+Math.floor(Math.random()*40),v=1.6+Math.random()*2.4,dupla=Math.random()<.35;
+    for(let i=0;i<n;i++){const a=i/n*Math.PI*2,s=v*(.6+Math.random()*.4);part.push({x:f.x,y:f.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,v:1,c:dupla&&i%2?'#ffffff':f.c})}};
+  function quadro(){
+    if(!vivo){requestAnimationFrame(quadro);return}
+    cx.globalCompositeOperation='destination-out';cx.fillStyle='rgba(0,0,0,.18)';cx.fillRect(0,0,W,H);
+    cx.globalCompositeOperation='lighter';
+    if(t++%38===0||Math.random()<.012)lanca();
+    fog=fog.filter(f=>{f.y+=f.vy;cx.fillStyle=f.c;cx.beginPath();cx.arc(f.x,f.y,2.2,0,7);cx.fill();if(f.y<=f.alvo){explode(f);return false}return true});
+    part=part.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.985;p.v-=.011;if(p.v<=0)return false;cx.globalAlpha=Math.min(1,p.v*1.4);cx.fillStyle=p.c;cx.fillRect(p.x-1.4,p.y-1.4,2.8,2.8);cx.globalAlpha=1;return true});
+    requestAnimationFrame(quadro);
+  }
+  if(calmo){ajusta();for(let k=0;k<4;k++){lanca();const f=fog.pop();f.y=f.alvo;explode(f)}for(let k=0;k<40;k++){part.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.035})}cx.globalCompositeOperation='lighter';part.forEach(p=>{cx.fillStyle=p.c;cx.fillRect(p.x,p.y,2,2)})}
+  else{const fogosIO=new IntersectionObserver(e=>{vivo=e[0].isIntersecting&&!document.hidden});fogosIO.observe(cv);addEventListener('visibilitychange',()=>{vivo=!document.hidden});quadro()}
+}
 
 /* prazo: inscrições até 29/12/2026, 23h59 de Brasília */
 const FIM=new Date('2026-12-30T00:00:00-03:00').getTime();
