@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--mega:#209869;--deep:light-dark(#0d5a3b,#06301f);--bg:light-dark(#f3f7f4,#0a1f16);--panel:light-dark(#fff,#10291e);--paper:light-dark(#e6f4ec,#123425);--ink:light-dark(#12241b,#e8f3ec);--soft:light-dark(#4d6358,#a9c3b5);--line:light-dark(#c9ded2,#24503b);--blue:light-dark(#005ca9,#5aa9ec);--gold:#f39200;--mark:light-dark(#0d5a3b,#f5c86a)}
+:root{color-scheme:light dark;--mega:#12a37a;--deep:light-dark(#0b3a7a,#061a3a);--bg:light-dark(#f2f7fb,#07152b);--panel:light-dark(#fff,#0d2240);--paper:light-dark(#e3f3ee,#0f2a3f);--ink:light-dark(#0d2033,#e6f1fa);--soft:light-dark(#4a6072,#9fb8cc);--line:light-dark(#c8dbe8,#1e3d5e);--blue:light-dark(#1565d8,#6fb0ff);--gold:#7ed957;--mark:light-dark(#0b3a7a,#7ed957);--mint:#8ff0c4}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -23,32 +23,69 @@ button,input{font:inherit}button{cursor:pointer}:focus-visible{outline:3px solid
 <body>
 
 <style>
-header{background:var(--deep);color:#fff;position:relative;overflow:hidden}
-header .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center;padding-block:28px 34px}
-header .tag{display:inline-block;background:var(--gold);color:#1d1200;font-weight:700;border-radius:4px;padding:2px 10px;font-size:14px}
-header h1{font-size:clamp(40px,7vw,64px);margin:10px 0 8px}
-header h1 b{color:#7fe3b0;font-weight:800}
-header p{margin:0;color:#cfe9db;max-width:46ch}
-.facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px}
-.facts div{font-size:14px;color:#cfe9db}.facts strong{display:block;font:700 26px/1 "Barlow Condensed";color:#fff}
-.balls{position:relative;height:220px}
-.ball{position:absolute;border-radius:50%;display:grid;place-items:center;font:800 30px "Barlow Condensed";color:var(--deep);background:radial-gradient(circle at 32% 28%,#fff 0 18%,#e9f6ee 40%,#a9d9bf 100%);box-shadow:0 8px 18px #0005}
-.ball:nth-child(odd){background:radial-gradient(circle at 32% 28%,#fff 0 15%,#7fe3b0 45%,#209869 100%);color:#062b1b}
-@media(max-width:760px){header .wrap{grid-template-columns:1fr}.balls{height:120px}}
+header{background:radial-gradient(ellipse at 70% 20%,#1d5fc4 0,#0b3a7a 45%,#061a3a 100%);color:#fff;position:relative;overflow:hidden}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center;padding-block:26px 30px;position:relative;z-index:1}
+header .tag{display:inline-block;background:var(--gold);color:#062014;font-weight:700;border-radius:20px;padding:3px 12px;font-size:14px}
+header h1{font-size:clamp(42px,7.5vw,70px);margin:12px 0 8px;letter-spacing:-.5px}
+header h1 b{display:block;color:var(--mint);font-weight:800}
+header p{margin:0;color:#cfe0f5;max-width:44ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px}
+.facts div{font-size:14px;color:#cfe0f5}.facts strong{display:block;font:700 26px/1 "Barlow Condensed",Barlow,sans-serif;color:#fff}
+.prazo{margin-top:16px;display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center;background:#ffffff1a;border:1.5px dashed var(--mint);border-radius:12px;padding:8px 14px;font-weight:600}
+.prazo strong{font:800 22px "Barlow Condensed",Barlow,sans-serif;color:var(--mint)}
+.palco{position:relative}
+.palco svg{width:100%;height:auto;display:block;max-height:340px}
+.spin{transform-origin:150px 120px;animation:gira 5s linear infinite}
+.gaiola{transform-origin:150px 120px;animation:gaiola 2.5s ease-in-out infinite alternate}
+.queda{animation:queda 3.2s cubic-bezier(.5,0,.6,1) infinite}
+.manivela{transform-origin:252px 120px;animation:gira 1.6s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+@keyframes gaiola{from{transform:scaleX(1)}to{transform:scaleX(.55)}}
+@keyframes queda{0%,15%{transform:translate(0,0);opacity:0}20%{opacity:1}55%{transform:translate(52px,62px)}75%,100%{transform:translate(104px,92px);opacity:1}}
+.sorteadas{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.sorteadas span{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:800 22px "Barlow Condensed",Barlow,sans-serif;color:#062014;background:radial-gradient(circle at 32% 28%,#fff 0 14%,var(--mint) 46%,#12a37a 100%);box-shadow:0 6px 14px #0006;transform:scale(0);animation:pop .5s cubic-bezier(.3,1.6,.6,1) forwards}
+.sorteadas span:nth-child(even){background:radial-gradient(circle at 32% 28%,#fff 0 14%,#9cc8ff 46%,#1565d8 100%);color:#061a3a}
+@keyframes pop{to{transform:scale(1)}}
+.fogo{position:absolute;width:150px;height:150px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#fff 0 2px,transparent 3px) 50% 0/6px 6px no-repeat,repeating-conic-gradient(from 0deg,var(--c) 0 3deg,transparent 3deg 22.5deg);-webkit-mask:radial-gradient(circle,transparent 0 30%,#000 31% 50%,transparent 51%);mask:radial-gradient(circle,transparent 0 30%,#000 31% 50%,transparent 51%);opacity:0;animation:fogo 3.4s ease-out infinite}
+@keyframes fogo{0%{transform:scale(.2);opacity:0}12%{opacity:1}60%{transform:scale(1.15);opacity:0}100%{opacity:0}}
+.ceu i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.6}
+@media(max-width:760px){header .wrap{grid-template-columns:1fr}.palco svg{max-height:230px}}
 </style>
 <header>
+  <div class="ceu" aria-hidden="true" id="ceu"></div>
+  <div class="fogo" aria-hidden="true" style="--c:var(--mint);left:4%;top:8%"></div>
+  <div class="fogo" aria-hidden="true" style="--c:#9cc8ff;right:6%;top:4%;animation-delay:1.1s;width:120px;height:120px"></div>
+  <div class="fogo" aria-hidden="true" style="--c:var(--gold);left:46%;bottom:6%;animation-delay:2.2s;width:110px;height:110px"></div>
   <div class="wrap">
     <div>
-      <span class="tag">Concurso especial · sorteio 1º jan 2027</span>
-      <h1>Bolão da <b>Mega da Virada</b></h1>
-      <p>Marque suas dezenas no volante, escolha quantas cotas quer e entre no jogo. Quanto mais gente, mais dezenas no nosso bilhete.</p>
+      <span class="tag">Virada 2026 → 2027 · sorteio 1º de janeiro</span>
+      <h1>Bolão da<b>Mega da Virada</b></h1>
+      <p>Marque suas dezenas, escolha as cotas e entre na roda. Quanto mais gente, mais dezenas no nosso bilhete.</p>
       <div class="facts">
         <div><strong>R$ 18</strong>por cota</div>
         <div><strong>R$ 1 bi</strong>prêmio estimado</div>
-        <div><strong>31/12 · 22h</strong>fim das apostas na Caixa</div>
+        <div><strong>1º jan</strong>sorteio na Caixa</div>
       </div>
+      <div class="prazo" id="prazo" role="status"><span>Inscrições até</span><strong>29/12</strong><span id="prazoFalta"></span></div>
     </div>
-    <div class="balls" aria-hidden="true" id="balls"></div>
+    <div class="palco" aria-hidden="true">
+      <svg viewBox="0 0 320 300">
+        <ellipse cx="150" cy="226" rx="120" ry="12" fill="#0005"/>
+        <path d="M104 226 L124 196 H176 L196 226 Z" fill="#12a37a"/>
+        <rect x="140" y="196" width="20" height="18" fill="#0b6e52"/>
+        <circle cx="150" cy="120" r="94" fill="#ffffff14" stroke="#cfe0f5" stroke-width="3"/>
+        <g class="spin" id="globo"></g>
+        <g class="gaiola" fill="none" stroke="#cfe0f5" stroke-opacity=".55" stroke-width="2">
+          <ellipse cx="150" cy="120" rx="94" ry="94"/><ellipse cx="150" cy="120" rx="62" ry="94"/><ellipse cx="150" cy="120" rx="28" ry="94"/>
+        </g>
+        <g fill="none" stroke="#cfe0f5" stroke-opacity=".35" stroke-width="1.5"><path d="M60 92 Q150 106 240 92"/><path d="M58 148 Q150 162 242 148"/></g>
+        <line x1="244" y1="120" x2="260" y2="120" stroke="#cfe0f5" stroke-width="5"/>
+        <g class="manivela"><line x1="252" y1="120" x2="252" y2="96" stroke="#7ed957" stroke-width="5" stroke-linecap="round"/><circle cx="252" cy="96" r="6" fill="#7ed957"/></g>
+        <path d="M196 198 Q236 230 296 238" fill="none" stroke="#9cc8ff" stroke-width="10" stroke-linecap="round" stroke-opacity=".5"/>
+        <g class="queda"><circle cx="192" cy="190" r="13" fill="#8ff0c4" stroke="#12a37a" stroke-width="2"/><text x="192" y="195" text-anchor="middle" font-family="Barlow Condensed" font-weight="800" font-size="14" fill="#062014" id="bolaQ">27</text></g>
+      </svg>
+      <div class="sorteadas" id="sorteadas"></div>
+    </div>
   </div>
 </header>
 
@@ -56,19 +93,19 @@ header p{margin:0;color:#cfe9db;max-width:46ch}
 #meta{background:var(--panel);border-bottom:1px solid var(--line)}
 #meta .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding-block:24px}
 .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin:14px 0}
-.kpis div{font-size:14px;color:var(--soft)}.kpis strong{display:block;font:700 34px/1.05 "Barlow Condensed";color:var(--ink)}
+.kpis div{font-size:14px;color:var(--soft)}.kpis strong{display:block;font:700 34px/1.05 "Barlow Condensed",Barlow,sans-serif;color:var(--ink)}
 .kpis .big strong{color:var(--mega);font-size:44px}
 ul.plan{margin:0;padding-left:20px}ul.plan li{margin:6px 0}ul.plan b{color:var(--mega)}
 .next{background:var(--deep);color:#fff;border-radius:14px;padding:20px}
 .next h3{font-size:26px;margin-bottom:6px}
-.next .falta{font:800 54px/1 "Barlow Condensed";color:#7fe3b0}
-.next p{margin:8px 0 0;color:#d6ecdf}
+.next .falta{font:800 54px/1 "Barlow Condensed",Barlow,sans-serif;color:var(--mint)}
+.next p{margin:8px 0 0;color:#d3e4f7}
 .bar{height:14px;background:#ffffff26;border-radius:8px;overflow:hidden;margin:14px 0 6px}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,#7fe3b0,var(--gold));width:0;transition:width .6s}
-.barl{display:flex;justify-content:space-between;font-size:13px;color:#b8d8c6}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--gold));width:0;transition:width .6s}
+.barl{display:flex;justify-content:space-between;font-size:13px;color:#b4cbe6}
 .odds{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;margin-top:14px;background:#ffffff14;border-radius:10px;padding:10px 12px}
-.odds span{font-size:13px;color:#b8d8c6;display:block}.odds strong{font:700 22px "Barlow Condensed"}
-.odds .arrow{font:800 26px "Barlow Condensed";color:var(--gold)}
+.odds span{font-size:13px;color:#b4cbe6;display:block}.odds strong{font:700 22px "Barlow Condensed",Barlow,sans-serif}
+.odds .arrow{font:800 26px "Barlow Condensed",Barlow,sans-serif;color:var(--gold)}
 .note{font-size:13px;color:var(--soft);margin-top:10px}
 @media(max-width:860px){#meta .wrap{grid-template-columns:1fr}}
 </style>
@@ -105,7 +142,7 @@ ul.plan{margin:0;padding-left:20px}ul.plan li{margin:6px 0}ul.plan b{color:var(-
 <style>
 nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 nav.tabs .wrap{display:flex;gap:6px;padding-block:8px}
-nav.tabs a{flex:1;text-align:center;text-decoration:none;color:var(--ink);font:700 20px "Barlow Condensed";padding:10px;border-radius:10px;min-height:44px}
+nav.tabs a{flex:1;text-align:center;text-decoration:none;color:var(--ink);font:700 20px "Barlow Condensed",Barlow,sans-serif;padding:10px;border-radius:10px;min-height:44px}
 nav.tabs a[aria-current=page]{background:var(--mega);color:#fff}
 .view{padding-block:24px 40px}.view[hidden]{display:none}
 </style>
@@ -120,29 +157,29 @@ nav.tabs a[aria-current=page]{background:var(--mega);color:#fff}
 .volante{background:var(--paper);border:2px solid var(--mega);border-radius:16px;padding:16px;position:relative}
 .vhead{display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap;border-bottom:2px dashed var(--mega);padding-bottom:10px;margin-bottom:12px}
 .vhead h2{color:var(--mega);font-size:34px}.vhead small{display:block;color:var(--soft);font-size:14px;font-family:Barlow}
-.cnt{font:800 30px "Barlow Condensed";color:var(--mega)}
+.cnt{font:800 30px "Barlow Condensed",Barlow,sans-serif;color:var(--mega)}
 .nums{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
-.nums button{aspect-ratio:1/1.15;border:1.5px solid var(--mega);background:var(--panel);color:var(--mega);border-radius:6px;font:700 clamp(15px,2.4vw,20px) "Barlow Condensed";padding:0;position:relative;transition:transform .1s}
+.nums button{aspect-ratio:1/1.15;border:1.5px solid var(--mega);background:var(--panel);color:var(--mega);border-radius:6px;font:700 clamp(15px,2.4vw,20px) "Barlow Condensed",Barlow,sans-serif;padding:0;position:relative;transition:transform .1s}
 .nums button:hover{transform:translateY(-1px)}
-.nums button[aria-pressed=true]{background:var(--mark);color:light-dark(#fff,#1d1200);border-color:var(--mark)}
+.nums button[aria-pressed=true]{background:var(--mark);color:light-dark(#fff,#062014);border-color:var(--mark)}
 .nums button[aria-pressed=true]::after{content:"";position:absolute;inset:18% 20%;border:2px solid currentColor;border-radius:50%;opacity:.35}
 .vtools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .btn{min-height:44px;border-radius:10px;border:2px solid var(--mega);background:transparent;color:var(--mega);font-weight:700;padding:8px 16px}
-.btn.pri{background:var(--mega);color:#fff}.btn.gold{background:var(--gold);border-color:var(--gold);color:#1d1200}
+.btn.pri{background:var(--mega);color:#fff}.btn.gold{background:var(--gold);border-color:var(--gold);color:#062014}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .hint{font-size:14px;color:var(--soft);margin-top:8px}
 form.card,.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
 label{display:block;font-weight:600;margin:12px 0 4px}
 input[type=text],input[type=email],input[type=password]{width:100%;min-height:46px;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg);color:var(--ink)}
 .step{display:flex;align-items:center;gap:10px}
-.step button{width:48px;height:48px;border-radius:50%;border:2px solid var(--mega);background:var(--panel);color:var(--mega);font:800 26px/1 "Barlow Condensed"}
-.step output{font:800 40px "Barlow Condensed";min-width:2ch;text-align:center}
+.step button{width:48px;height:48px;border-radius:50%;border:2px solid var(--mega);background:var(--panel);color:var(--mega);font:800 26px/1 "Barlow Condensed",Barlow,sans-serif}
+.step output{font:800 40px "Barlow Condensed",Barlow,sans-serif;min-width:2ch;text-align:center}
 .total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
-.total strong{font:800 38px "Barlow Condensed";color:var(--mega)}
-.pix{background:light-dark(#e8f1fa,#0d2236);border:2px solid var(--blue);border-radius:14px;padding:16px;margin-top:14px}
+.total strong{font:800 38px "Barlow Condensed",Barlow,sans-serif;color:var(--mega)}
+.pix{background:light-dark(#e8f1fc,#0b2547);border:2px solid var(--blue);border-radius:14px;padding:16px;margin-top:14px}
 .pix p{margin:0 0 10px}.pix b{color:var(--blue)}
 .pixkey{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.pixkey code{font:700 22px "Barlow Condensed";letter-spacing:.5px;background:var(--panel);border-radius:8px;padding:6px 12px;border:1px dashed var(--blue)}
+.pixkey code{font:700 22px "Barlow Condensed",Barlow,sans-serif;letter-spacing:.5px;background:var(--panel);border-radius:8px;padding:6px 12px;border:1px dashed var(--blue)}
 .pix .btn{border-color:var(--blue);color:var(--blue)}.pix .btn.pri{background:var(--blue);color:#fff}
 .msg{margin-top:12px;border-radius:10px;padding:10px 12px;font-weight:600}
 .msg.ok{background:light-dark(#dff5e8,#143a29);color:var(--mega)}.msg.err{background:light-dark(#fde8e4,#3a1a14);color:light-dark(#a32b14,#ffb4a3)}
@@ -188,6 +225,7 @@ input[type=text],input[type=email],input[type=password]{width:100%;min-height:46
         <p class="hint" id="copyMsg" style="margin:8px 0 0">Chave do tipo celular.</p>
       </div>
 
+      <p class="hint" style="margin:14px 0 0">Inscrições abertas até 29/12, às 23h59. Depois disso o bolão fecha para novos apostadores.</p>
       <button type="submit" class="btn gold" id="enviar" style="width:100%;margin-top:14px;font-size:20px">Registrar minha aposta</button>
       <div id="fMsg" role="status"></div>
     </form>
@@ -201,17 +239,17 @@ th{text-align:left;font-size:13px;color:var(--soft);font-weight:600;padding:8px;
 td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
 .who strong{font-size:18px}.who code{font-size:13px;color:var(--soft);margin-left:6px}.who small{display:block;color:var(--soft);font-size:13px}
 .chips{display:flex;flex-wrap:wrap;gap:4px}
-.chips span{width:30px;height:30px;border-radius:50%;display:inline-grid;place-items:center;background:var(--mega);color:#fff;font:700 15px "Barlow Condensed"}
+.chips span{width:30px;height:30px;border-radius:50%;display:inline-grid;place-items:center;background:var(--mega);color:#fff;font:700 15px "Barlow Condensed",Barlow,sans-serif}
 .st{display:inline-block;border-radius:20px;padding:2px 10px;font-weight:700;font-size:14px}
-.st.ok{background:light-dark(#dff5e8,#143a29);color:var(--mega)}.st.pend{background:light-dark(#fff1dc,#3a2a0f);color:light-dark(#9a5a00,#ffc46b)}
+.st.ok{background:light-dark(#dff5e8,#143a29);color:var(--mega)}.st.pend{background:light-dark(#e4efff,#13305a);color:var(--blue)}
 .acts{display:flex;gap:6px;flex-wrap:wrap}.acts .btn{min-height:38px;padding:4px 10px;font-size:14px}
 .acts .del{border-color:#c0392b;color:#c0392b}.acts .del.sure{background:#c0392b;color:#fff}
 .empty{padding:30px;text-align:center;color:var(--soft)}
 .heat{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin-top:10px}
-.heat div{aspect-ratio:1;border-radius:5px;display:grid;place-items:center;font:700 14px "Barlow Condensed";background:var(--paper);color:var(--soft);position:relative}
+.heat div{aspect-ratio:1;border-radius:5px;display:grid;place-items:center;font:700 14px "Barlow Condensed",Barlow,sans-serif;background:var(--paper);color:var(--soft);position:relative}
 .heat div.top{outline:3px solid var(--gold);outline-offset:-2px}
 .jogo{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.jogo span{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:800 22px "Barlow Condensed";background:radial-gradient(circle at 32% 28%,#fff 0 12%,#7fe3b0 45%,#209869 100%);color:#062b1b}
+.jogo span{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:800 22px "Barlow Condensed",Barlow,sans-serif;background:radial-gradient(circle at 32% 28%,#fff 0 12%,var(--mint) 45%,#12a37a 100%);color:#062014}
 .esc td,.esc th{text-align:right}.esc td:first-child,.esc th:first-child{text-align:left}
 .esc tr.now td{background:light-dark(#dff5e8,#143a29);font-weight:700}
 .lower{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:24px}
@@ -250,9 +288,9 @@ td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
 </main>
 
 <style>
-footer{background:var(--deep);color:#cfe9db;font-size:14px}
+footer{background:var(--deep);color:#cfe0f5;font-size:14px}
 footer .wrap{padding-block:20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
-footer .btn{border-color:#7fe3b0;color:#7fe3b0}
+footer .btn{border-color:var(--mint);color:var(--mint)}
 dialog{border:0;border-radius:16px;padding:22px;max-width:380px;width:calc(100% - 32px);background:var(--panel);color:var(--ink)}
 dialog::backdrop{background:#000a}
 </style>
@@ -292,9 +330,23 @@ const sha=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new T
 
 let sel=new Set(),cotas=1,apostas=[],pagos={},contatos={},admin=false,senha='',ready=false,sure=null;
 
-/* bolas do topo */
-const bl=[[4,8,96,'60'],[24,52,78,'07'],[44,6,70,'23'],[60,44,90,'42'],[80,4,64,'15'],[78,58,56,'33']];
-$('balls').innerHTML=bl.map(([x,y,s,n])=>`<div class="ball" style="left:${x}%;top:${y}%;width:${s}px;height:${s}px;font-size:${s*.38}px">${n}</div>`).join('');
+/* cabeçalho: globo, bolas sorteadas e céu */
+const sorte=[];while(sorte.length<6){const n=1+Math.floor(Math.random()*60);if(!sorte.includes(n))sorte.push(n)}
+$('sorteadas').innerHTML=sorte.sort((a,b)=>a-b).map((n,i)=>`<span style="animation-delay:${.4+i*.35}s">${pad(n)}</span>`).join('');
+$('bolaQ').textContent=pad(sorte[0]);
+const cores=['#8ff0c4','#9cc8ff','#7ed957','#ffffff','#5fd3a8'];
+$('globo').innerHTML=Array.from({length:16},(_,i)=>{const ang=i*2.39996,r=Math.sqrt((i+.6)/16)*72,x=150+Math.cos(ang)*r,y=120+Math.sin(ang)*r;return`<g><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="11" fill="${cores[i%5]}"/><text x="${x.toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="middle" font-family="Barlow Condensed" font-weight="800" font-size="11" fill="#062014">${pad(1+((i*17)%60))}</text></g>`}).join('');
+$('ceu').innerHTML=Array.from({length:40},(_,i)=>`<i style="left:${(i*37)%100}%;top:${(i*53)%100}%"></i>`).join('');
+
+/* prazo: inscrições até 29/12/2026, 23h59 de Brasília */
+const FIM=new Date('2026-12-30T00:00:00-03:00').getTime();
+const fechado=()=>Date.now()>=FIM;
+function drawPrazo(){
+  if(fechado()){$('prazo').innerHTML='<strong>Inscrições encerradas</strong><span>— boa sorte a todos!</span>';return}
+  const ms=FIM-Date.now(),d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5);
+  $('prazoFalta').textContent=d>0?`· faltam ${d} dia${d>1?'s':''} e ${h}h`:`· últimas ${h}h${Math.floor(ms%36e5/6e4)}min`;
+}
+drawPrazo();setInterval(drawPrazo,60000);
 
 /* volante */
 $('nums').innerHTML=Array.from({length:60},(_,i)=>`<button type="button" data-n="${i+1}" aria-pressed="false">${pad(i+1)}</button>`).join('');
@@ -380,7 +432,7 @@ function render(){
   const ord=Array.from({length:60},(_,i)=>i+1).sort((a,b)=>v[b]-v[a]||a-b);
   const N=Math.max(6,p.n||6),top=new Set(ord.slice(0,N).filter(d=>v[d]>0));
   const mx=Math.max(1,...v);
-  $('heat').innerHTML=Array.from({length:60},(_,i)=>{const d=i+1,a=v[d]/mx;return`<div class="${top.has(d)?'top':''}" title="${v[d]} voto(s)" style="${v[d]?`background:rgb(32 152 105 / ${.15+a*.85});color:${a>.5?'#fff':'inherit'}`:''}">${pad(d)}</div>`}).join('');
+  $('heat').innerHTML=Array.from({length:60},(_,i)=>{const d=i+1,a=v[d]/mx;return`<div class="${top.has(d)?'top':''}" title="${v[d]} voto(s)" style="${v[d]?`background:rgb(18 163 122 / ${.15+a*.85});color:${a>.5?'#fff':'inherit'}`:''}">${pad(d)}</div>`}).join('');
   $('jogoT').textContent=`Jogo do bolão (${N} dezenas mais votadas)`;
   $('jogo').innerHTML=top.size?[...top].sort((a,b)=>a-b).map(d=>`<span>${pad(d)}</span>`).join(''):'<p class="hint">Aparece quando chegarem as primeiras apostas.</p>';
 
@@ -462,6 +514,7 @@ try{const s=sessionStorage.getItem('bolaoAdm');if(s){admin=true;senha=s}}catch{}
 const fmsg=(t,ok)=>{$('fMsg').className='msg '+(ok?'ok':'err');$('fMsg').textContent=t};
 $('form').addEventListener('submit',async e=>{
   e.preventDefault();
+  if(fechado())return fmsg('As inscrições terminaram em 29/12. Obrigado pelo interesse!');
   const nome=$('nome').value.trim().replace(/\s+/g,' '),email=$('email').value.trim().toLowerCase();
   if(nome.length<3)return fmsg('Preencha seu nome completo.');
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return fmsg('Confira o e-mail.');
@@ -493,6 +546,7 @@ try{const d=JSON.parse(localStorage.getItem('bolaoRasc')||'{}');if(d.n)$('nome')
 const salvaRasc=()=>{try{localStorage.setItem('bolaoRasc',JSON.stringify({n:$('nome').value,e:$('email').value,c:cotas,s:[...sel]}))}catch{}};
 addEventListener('input',salvaRasc);addEventListener('click',()=>setTimeout(salvaRasc,0));
 drawSel();drawCotas();render();
+if(fechado()){$('enviar').disabled=true;$('enviar').textContent='Inscrições encerradas em 29/12';for(const el of $('form').querySelectorAll('input,button:not(#copy)'))el.disabled=true;for(const b of $('nums').children)b.disabled=true;$('surp').disabled=true;$('limpar').disabled=true}
 carregar();setInterval(()=>{if(!document.hidden)carregar()},30000);
 }
 </script>

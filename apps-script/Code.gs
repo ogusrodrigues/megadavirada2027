@@ -17,6 +17,7 @@
 const SENHA = 'GUSMEGASENA2027';
 const COTA = 18;
 const ABA = 'Apostas';
+const FIM = new Date('2026-12-30T00:00:00-03:00').getTime(); // inscrições até 29/12, 23h59
 const CAB = ['id', 'criado', 'nome', 'email', 'primeiro', 'hash', 'dezenas', 'cotas', 'valor', 'pago', 'pago_em'];
 
 function aba_() {
@@ -94,6 +95,7 @@ function doPost(e) {
 }
 
 function add_(b) {
+  if (Date.now() >= FIM) return { ok: false, erro: 'As inscrições terminaram em 29/12.' };
   const nome = String(b.nome || '').trim().replace(/\s+/g, ' ').slice(0, 80);
   const email = String(b.email || '').trim().toLowerCase().slice(0, 120);
   const dz = [...new Set((b.dezenas || []).map(Number).filter(n => Number.isInteger(n) && n >= 1 && n <= 60))].sort((x, y) => x - y);
