@@ -236,9 +236,9 @@ td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
 .jogo{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .jogo span{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:800 22px "Barlow Condensed",Barlow,sans-serif;background:radial-gradient(circle at 32% 28%,#fff 0 12%,var(--mint) 45%,#12a37a 100%);color:#062014}
 .esc td,.esc th{text-align:right}.esc td:first-child,.esc th:first-child{text-align:left}
+.esc td{white-space:nowrap}@media(max-width:600px){.esc th,.esc td{padding:8px 3px;font-size:13px}.fim .card{padding:14px 10px}}
 .esc tr.now td{background:light-dark(#dff5e8,#143a29);font-weight:700}
-.lower{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:24px}
-@media(max-width:860px){.lower{grid-template-columns:1fr}}
+.lower{margin-top:24px}.fim{padding-bottom:40px}
 </style>
 <section class="view" id="vLista" hidden aria-labelledby="lt">
   <div class="lhead">
@@ -260,14 +260,17 @@ td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
       <h3 style="font-size:22px;margin-top:16px" id="jogoT">Jogo do bolão</h3>
       <div class="jogo" id="jogo"></div>
     </div>
-    <div class="card scroll">
-      <h2 style="font-size:28px">Escada de dezenas</h2>
-      <p class="hint" style="margin-top:4px">Preço oficial Caixa: R$ 6 por aposta simples de 6 dezenas.</p>
-      <table class="esc">
-        <thead><tr><th>Dezenas</th><th>Preço</th><th>Cotas</th><th>Chance da sena</th></tr></thead>
-        <tbody id="esc"></tbody>
-      </table>
-    </div>
+  </div>
+</section>
+
+<section class="fim" aria-labelledby="tt">
+  <div class="card scroll">
+    <h2 id="tt">Quanto custa cada jogo e qual a chance</h2>
+    <p class="hint" style="margin-top:4px">Preço oficial da Caixa: R$ 6 por aposta simples de 6 dezenas. A linha destacada é o jogo que o bolão já consegue fazer.</p>
+    <table class="esc">
+      <thead><tr><th>Dezenas</th><th>Valor do jogo</th><th>Cotas</th><th>Chance da sena</th></tr></thead>
+      <tbody id="esc"></tbody>
+    </table>
   </div>
 </section>
 </main>
@@ -430,7 +433,7 @@ function render(){
   $('oMult').textContent=p.combos?`${(C(alvo,6)/p.combos).toLocaleString('pt-BR',{maximumFractionDigits:1})}× mais chances que hoje.`:`Um jogo de ${alvo} dezenas equivale a ${C(alvo,6)} apostas simples.`;
 
   /* escada */
-  $('esc').innerHTML=Array.from({length:10},(_,i)=>i+6).map(n=>`<tr class="${n===p.n?'now':''}"><td>${n}</td><td>${brl(preco(n))}</td><td>${int(Math.ceil(preco(n)/COTA))}</td><td>1 em ${int(TOT/C(n,6))}</td></tr>`).join('');
+  $('esc').innerHTML=Array.from({length:15},(_,i)=>i+6).map(n=>`<tr class="${n===p.n?'now':''}"><td>${n}</td><td>${brl(preco(n))}</td><td>${int(Math.ceil(preco(n)/COTA))}</td><td>1 em ${int(TOT/C(n,6))}</td></tr>`).join('');
 
   /* votos */
   const v=Array(61).fill(0);for(const a of apostas)for(const d of a.dezenas)v[d]+=a.cotas;
