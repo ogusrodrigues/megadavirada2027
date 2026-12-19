@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bolão da Mega da Virada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--mega:#209869;--deep:light-dark(#0d5a3b,#06301f);--bg:light-dark(#f3f7f4,#0a1f16);--panel:light-dark(#fff,#10291e);--paper:light-dark(#e6f4ec,#123425);--ink:light-dark(#12241b,#e8f3ec);--soft:light-dark(#4d6358,#a9c3b5);--line:light-dark(#c9ded2,#24503b);--blue:light-dark(#005ca9,#5aa9ec);--gold:#f39200;--mark:light-dark(#0d5a3b,#f5c86a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+h2{font-size:32px}main,.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+button,input{font:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--soft);font-size:13px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header{background:var(--deep);color:#fff;position:relative;overflow:hidden}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center;padding-block:28px 34px}
+header .tag{display:inline-block;background:var(--gold);color:#1d1200;font-weight:700;border-radius:4px;padding:2px 10px;font-size:14px}
+header h1{font-size:clamp(40px,7vw,64px);margin:10px 0 8px}
+header h1 b{color:#7fe3b0;font-weight:800}
+header p{margin:0;color:#cfe9db;max-width:46ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px}
+.facts div{font-size:14px;color:#cfe9db}.facts strong{display:block;font:700 26px/1 "Barlow Condensed";color:#fff}
+.balls{position:relative;height:220px}
+.ball{position:absolute;border-radius:50%;display:grid;place-items:center;font:800 30px "Barlow Condensed";color:var(--deep);background:radial-gradient(circle at 32% 28%,#fff 0 18%,#e9f6ee 40%,#a9d9bf 100%);box-shadow:0 8px 18px #0005}
+.ball:nth-child(odd){background:radial-gradient(circle at 32% 28%,#fff 0 15%,#7fe3b0 45%,#209869 100%);color:#062b1b}
+@media(max-width:760px){header .wrap{grid-template-columns:1fr}.balls{height:120px}}
+</style>
+<header>
+  <div class="wrap">
+    <div>
+      <span class="tag">Concurso especial · sorteio 1º jan 2027</span>
+      <h1>Bolão da <b>Mega da Virada</b></h1>
+      <p>Marque suas dezenas no volante, escolha quantas cotas quer e entre no jogo. Quanto mais gente, mais dezenas no nosso bilhete.</p>
+      <div class="facts">
+        <div><strong>R$ 18</strong>por cota</div>
+        <div><strong>R$ 1 bi</strong>prêmio estimado</div>
+        <div><strong>31/12 · 22h</strong>fim das apostas na Caixa</div>
+      </div>
+    </div>
+    <div class="balls" aria-hidden="true" id="balls"></div>
+  </div>
+</header>
+
+<style>
+#meta{background:var(--panel);border-bottom:1px solid var(--line)}
+#meta .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding-block:24px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin:14px 0}
+.kpis div{font-size:14px;color:var(--soft)}.kpis strong{display:block;font:700 34px/1.05 "Barlow Condensed";color:var(--ink)}
+.kpis .big strong{color:var(--mega);font-size:44px}
+ul.plan{margin:0;padding-left:20px}ul.plan li{margin:6px 0}ul.plan b{color:var(--mega)}
+.next{background:var(--deep);color:#fff;border-radius:14px;padding:20px}
+.next h3{font-size:26px;margin-bottom:6px}
+.next .falta{font:800 54px/1 "Barlow Condensed";color:#7fe3b0}
+.next p{margin:8px 0 0;color:#d6ecdf}
+.bar{height:14px;background:#ffffff26;border-radius:8px;overflow:hidden;margin:14px 0 6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#7fe3b0,var(--gold));width:0;transition:width .6s}
+.barl{display:flex;justify-content:space-between;font-size:13px;color:#b8d8c6}
+.odds{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;margin-top:14px;background:#ffffff14;border-radius:10px;padding:10px 12px}
+.odds span{font-size:13px;color:#b8d8c6;display:block}.odds strong{font:700 22px "Barlow Condensed"}
+.odds .arrow{font:800 26px "Barlow Condensed";color:var(--gold)}
+.note{font-size:13px;color:var(--soft);margin-top:10px}
+@media(max-width:860px){#meta .wrap{grid-template-columns:1fr}}
+</style>
+<section id="meta" aria-labelledby="mt">
+  <div class="wrap">
+    <div>
+      <h2 id="mt">Nossa arrecadação</h2>
+      <div class="kpis">
+        <div class="big"><strong id="mConf">R$ 0,00</strong>arrecadado (PIX confirmado)</div>
+        <div><strong id="mPrev">R$ 0,00</strong>inscrito, contando pendentes</div>
+        <div><strong id="mPess">0</strong>apostadores</div>
+        <div><strong id="mCotas">0</strong>cotas vendidas</div>
+      </div>
+      <h3 style="font-size:22px;margin:4px 0 6px">O que fazemos com o que já entrou</h3>
+      <ul class="plan" id="plan"><li>Carregando…</li></ul>
+      <p class="note" id="planPrev"></p>
+    </div>
+    <div class="next" aria-live="polite">
+      <h3 id="nTitle">Próxima dezena</h3>
+      <div class="falta num" id="nFalta">—</div>
+      <p id="nCotas"></p>
+      <div class="bar"><i id="nBar"></i></div>
+      <div class="barl"><span id="nFrom"></span><span id="nTo"></span></div>
+      <div class="odds">
+        <div><span>Chance hoje</span><strong id="oNow">—</strong></div>
+        <div class="arrow">→</div>
+        <div><span id="oNextL">Com +1 dezena</span><strong id="oNext">—</strong></div>
+      </div>
+      <p id="oMult"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;padding-block:8px}
+nav.tabs a{flex:1;text-align:center;text-decoration:none;color:var(--ink);font:700 20px "Barlow Condensed";padding:10px;border-radius:10px;min-height:44px}
+nav.tabs a[aria-current=page]{background:var(--mega);color:#fff}
+.view{padding-block:24px 40px}.view[hidden]{display:none}
+</style>
+<nav class="tabs" aria-label="Seções">
+  <div class="wrap"><a href="#apostar" id="tA">Fazer minha aposta</a><a href="#apostadores" id="tL">Apostadores</a></div>
+</nav>
+
+<main>
+<style>
+.grid2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.volante{background:var(--paper);border:2px solid var(--mega);border-radius:16px;padding:16px;position:relative}
+.vhead{display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap;border-bottom:2px dashed var(--mega);padding-bottom:10px;margin-bottom:12px}
+.vhead h2{color:var(--mega);font-size:34px}.vhead small{display:block;color:var(--soft);font-size:14px;font-family:Barlow}
+.cnt{font:800 30px "Barlow Condensed";color:var(--mega)}
+.nums{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+.nums button{aspect-ratio:1/1.15;border:1.5px solid var(--mega);background:var(--panel);color:var(--mega);border-radius:6px;font:700 clamp(15px,2.4vw,20px) "Barlow Condensed";padding:0;position:relative;transition:transform .1s}
+.nums button:hover{transform:translateY(-1px)}
+.nums button[aria-pressed=true]{background:var(--mark);color:light-dark(#fff,#1d1200);border-color:var(--mark)}
+.nums button[aria-pressed=true]::after{content:"";position:absolute;inset:18% 20%;border:2px solid currentColor;border-radius:50%;opacity:.35}
+.vtools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{min-height:44px;border-radius:10px;border:2px solid var(--mega);background:transparent;color:var(--mega);font-weight:700;padding:8px 16px}
+.btn.pri{background:var(--mega);color:#fff}.btn.gold{background:var(--gold);border-color:var(--gold);color:#1d1200}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.hint{font-size:14px;color:var(--soft);margin-top:8px}
+form.card,.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input[type=text],input[type=email],input[type=password]{width:100%;min-height:46px;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg);color:var(--ink)}
+.step{display:flex;align-items:center;gap:10px}
+.step button{width:48px;height:48px;border-radius:50%;border:2px solid var(--mega);background:var(--panel);color:var(--mega);font:800 26px/1 "Barlow Condensed"}
+.step output{font:800 40px "Barlow Condensed";min-width:2ch;text-align:center}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.total strong{font:800 38px "Barlow Condensed";color:var(--mega)}
+.pix{background:light-dark(#e8f1fa,#0d2236);border:2px solid var(--blue);border-radius:14px;padding:16px;margin-top:14px}
+.pix p{margin:0 0 10px}.pix b{color:var(--blue)}
+.pixkey{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pixkey code{font:700 22px "Barlow Condensed";letter-spacing:.5px;background:var(--panel);border-radius:8px;padding:6px 12px;border:1px dashed var(--blue)}
+.pix .btn{border-color:var(--blue);color:var(--blue)}.pix .btn.pri{background:var(--blue);color:#fff}
+.msg{margin-top:12px;border-radius:10px;padding:10px 12px;font-weight:600}
+.msg.ok{background:light-dark(#dff5e8,#143a29);color:var(--mega)}.msg.err{background:light-dark(#fde8e4,#3a1a14);color:light-dark(#a32b14,#ffb4a3)}
+</style>
+<section class="view" id="vApostar" aria-labelledby="vt">
+  <div class="grid2">
+    <div class="volante">
+      <div class="vhead">
+        <h2 id="vt">Volante<small>Marque de 6 a 10 dezenas · elas viram votos para o jogo do bolão</small></h2>
+        <div class="cnt"><span id="selN">0</span>/10</div>
+      </div>
+      <div class="nums" id="nums" role="group" aria-label="Dezenas de 01 a 60"></div>
+      <div class="vtools">
+        <button type="button" class="btn" id="surp">Surpresinha</button>
+        <button type="button" class="btn" id="limpar">Limpar</button>
+      </div>
+      <p class="hint" id="selList">Nenhuma dezena marcada.</p>
+    </div>
+
+    <form class="card" id="form" novalidate>
+      <h2>Seus dados</h2>
+      <label for="nome">Nome completo</label>
+      <input type="text" id="nome" autocomplete="name" required>
+      <label for="email">E-mail</label>
+      <input type="email" id="email" autocomplete="email" required>
+      <p class="hint">Na lista pública aparece só seu primeiro nome e um código. O e-mail fica visível apenas para o organizador.</p>
+      <label id="cl">Quantidade de cotas</label>
+      <div class="step" role="group" aria-labelledby="cl">
+        <button type="button" id="menos" aria-label="Menos uma cota">−</button>
+        <output id="cotasOut">1</output>
+        <button type="button" id="mais" aria-label="Mais uma cota">+</button>
+        <span class="hint" style="margin:0">× R$ 18,00</span>
+      </div>
+      <div class="total"><span>Total a pagar</span><strong id="total">R$ 18,00</strong></div>
+
+      <div class="pix" aria-live="polite">
+        <p>Faça o PIX de <b id="pixVal">R$ 18,00</b> para <b>11 93363-1104 · Gustavo A Rodrigues</b> e envie o comprovante por WhatsApp.</p>
+        <div class="pixkey">
+          <code id="pixKey">11933631104</code>
+          <button type="button" class="btn pri" id="copy">Copiar chave PIX</button>
+          <a class="btn" id="wa" href="https://wa.me/5511933631104" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">WhatsApp</a>
+        </div>
+        <p class="hint" id="copyMsg" style="margin:8px 0 0">Chave do tipo celular.</p>
+      </div>
+
+      <button type="submit" class="btn gold" id="enviar" style="width:100%;margin-top:14px;font-size:20px">Registrar minha aposta</button>
+      <div id="fMsg" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<style>
+.lhead{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:13px;color:var(--soft);font-weight:600;padding:8px;border-bottom:2px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.who strong{font-size:18px}.who code{font-size:13px;color:var(--soft);margin-left:6px}.who small{display:block;color:var(--soft);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chips span{width:30px;height:30px;border-radius:50%;display:inline-grid;place-items:center;background:var(--mega);color:#fff;font:700 15px "Barlow Condensed"}
+.st{display:inline-block;border-radius:20px;padding:2px 10px;font-weight:700;font-size:14px}
+.st.ok{background:light-dark(#dff5e8,#143a29);color:var(--mega)}.st.pend{background:light-dark(#fff1dc,#3a2a0f);color:light-dark(#9a5a00,#ffc46b)}
+.acts{display:flex;gap:6px;flex-wrap:wrap}.acts .btn{min-height:38px;padding:4px 10px;font-size:14px}
+.acts .del{border-color:#c0392b;color:#c0392b}.acts .del.sure{background:#c0392b;color:#fff}
+.empty{padding:30px;text-align:center;color:var(--soft)}
+.heat{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin-top:10px}
+.heat div{aspect-ratio:1;border-radius:5px;display:grid;place-items:center;font:700 14px "Barlow Condensed";background:var(--paper);color:var(--soft);position:relative}
+.heat div.top{outline:3px solid var(--gold);outline-offset:-2px}
+.jogo{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.jogo span{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:800 22px "Barlow Condensed";background:radial-gradient(circle at 32% 28%,#fff 0 12%,#7fe3b0 45%,#209869 100%);color:#062b1b}
+.esc td,.esc th{text-align:right}.esc td:first-child,.esc th:first-child{text-align:left}
+.esc tr.now td{background:light-dark(#dff5e8,#143a29);font-weight:700}
+.lower{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:24px}
+@media(max-width:860px){.lower{grid-template-columns:1fr}}
+</style>
+<section class="view" id="vLista" hidden aria-labelledby="lt">
+  <div class="lhead">
+    <h2 id="lt">Quem já está no bolão</h2>
+    <span class="hint" id="adminBadge" hidden>Modo organizador ativo · <button type="button" class="btn" id="sair" style="min-height:34px;padding:2px 10px">Sair</button></span>
+  </div>
+  <div class="card scroll" style="padding:6px 12px">
+    <table class="stack" id="tab">
+      <thead><tr><th>Apostador</th><th>Dezenas</th><th>Cotas</th><th>Valor</th><th>Pagamento</th><th id="thAc" hidden>Ações</th></tr></thead>
+      <tbody id="tbody"><tr><td colspan="6" class="empty">Carregando apostas…</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="lower">
+    <div class="card">
+      <h2 style="font-size:28px">Dezenas mais votadas</h2>
+      <p class="hint" style="margin-top:4px">Cada dezena marcada vale um voto por cota. As mais votadas formam o jogo do bolão; empate fica com a dezena menor.</p>
+      <div class="heat" id="heat"></div>
+      <h3 style="font-size:22px;margin-top:16px" id="jogoT">Jogo do bolão</h3>
+      <div class="jogo" id="jogo"></div>
+    </div>
+    <div class="card scroll">
+      <h2 style="font-size:28px">Escada de dezenas</h2>
+      <p class="hint" style="margin-top:4px">Preço oficial Caixa: R$ 6 por aposta simples de 6 dezenas.</p>
+      <table class="esc">
+        <thead><tr><th>Dezenas</th><th>Preço</th><th>Cotas</th><th>Chance da sena</th></tr></thead>
+        <tbody id="esc"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+footer{background:var(--deep);color:#cfe9db;font-size:14px}
+footer .wrap{padding-block:20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+footer .btn{border-color:#7fe3b0;color:#7fe3b0}
+dialog{border:0;border-radius:16px;padding:22px;max-width:380px;width:calc(100% - 32px);background:var(--panel);color:var(--ink)}
+dialog::backdrop{background:#000a}
+</style>
+<footer>
+  <div class="wrap">
+    <span>Bolão entre amigos, sem vínculo com a Caixa. Jogue com responsabilidade.</span>
+    <button type="button" class="btn" id="adm">Área do organizador</button>
+  </div>
+</footer>
+<dialog id="dlg">
+  <form id="dlgF">
+    <h2 style="font-size:28px">Área do organizador</h2>
+    <label for="senha">Senha</label>
+    <input type="password" id="senha" autocomplete="current-password">
+    <div id="dMsg"></div>
+    <div style="display:flex;gap:8px;margin-top:14px;justify-content:flex-end">
+      <button type="button" class="btn" id="dlgX">Cancelar</button>
+      <button type="submit" class="btn pri">Entrar</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+{
+/* >>> Cole aqui a URL do App da Web do Google Apps Script (termina em /exec) <<< */
+const API_URL='';
+
+const C=(n,k)=>{if(k<0||k>n)return 0;let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)};
+const TOT=C(60,6),COTA=18,SIMP=6,MIN=6,MAX=10,PIX="11933631104";
+const preco=n=>SIMP*C(n,6);
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const int=v=>Math.round(v).toLocaleString('pt-BR');
+const pad=n=>String(n).padStart(2,'0');
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sha=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+
+let sel=new Set(),cotas=1,apostas=[],pagos={},contatos={},admin=false,senha='',ready=false,sure=null;
+
+/* bolas do topo */
+const bl=[[4,8,96,'60'],[24,52,78,'07'],[44,6,70,'23'],[60,44,90,'42'],[80,4,64,'15'],[78,58,56,'33']];
+$('balls').innerHTML=bl.map(([x,y,s,n])=>`<div class="ball" style="left:${x}%;top:${y}%;width:${s}px;height:${s}px;font-size:${s*.38}px">${n}</div>`).join('');
+
+/* volante */
+$('nums').innerHTML=Array.from({length:60},(_,i)=>`<button type="button" data-n="${i+1}" aria-pressed="false">${pad(i+1)}</button>`).join('');
+function drawSel(){
+  for(const b of $('nums').children)b.setAttribute('aria-pressed',sel.has(+b.dataset.n));
+  $('selN').textContent=sel.size;
+  const l=[...sel].sort((a,b)=>a-b).map(pad);
+  $('selList').textContent=l.length?`Marcadas: ${l.join(' · ')}${sel.size<MIN?` — faltam ${MIN-sel.size}`:''}`:'Nenhuma dezena marcada.';
+}
+$('nums').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const n=+b.dataset.n;
+  if(sel.has(n))sel.delete(n);else if(sel.size<MAX)sel.add(n);else{$('selList').textContent=`Máximo de ${MAX} dezenas.`;return}
+  drawSel();
+});
+$('surp').onclick=()=>{sel=new Set();while(sel.size<6)sel.add(1+Math.floor(Math.random()*60));drawSel()};
+$('limpar').onclick=()=>{sel=new Set();drawSel()};
+
+/* cotas e PIX */
+function drawCotas(){
+  $('cotasOut').textContent=cotas;
+  const v=brl(cotas*COTA);$('total').textContent=v;$('pixVal').textContent=v;
+}
+$('menos').onclick=()=>{if(cotas>1){cotas--;drawCotas()}};
+$('mais').onclick=()=>{if(cotas<50){cotas++;drawCotas()}};
+$('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(PIX);$('copyMsg').textContent='Chave copiada: 11933631104'}
+  catch{const r=document.createRange();r.selectNodeContents($('pixKey'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('copyMsg').textContent='Chave selecionada — toque em copiar no seu aparelho.'}
+};
+
+/* plano de jogo */
+function plano(T){
+  let n=0;for(let k=6;k<=20;k++)if(preco(k)<=T)n=k;
+  if(!n)return{n:0,extra:0,sobra:T,combos:0};
+  const r=T-preco(n),extra=Math.floor(r/SIMP);
+  return{n,extra,sobra:r-extra*SIMP,combos:C(n,6)+extra};
+}
+const chance=c=>c?`1 em ${int(TOT/c)}`:'—';
+function planoTxt(p){
+  if(!p.n)return'ainda não dá para nenhum jogo';
+  let s=`1 jogo de ${p.n} dezenas (${brl(preco(p.n))})`;
+  if(p.extra)s+=` + ${p.extra} jogo${p.extra>1?'s':''} de 6 dezenas (${brl(p.extra*SIMP)})`;
+  return s;
+}
+
+/* dados válidos */
+function limpa(d,id){
+  const dz=Array.isArray(d.dezenas)?[...new Set(d.dezenas.map(Number).filter(n=>Number.isInteger(n)&&n>=1&&n<=60))].sort((a,b)=>a-b):[];
+  const ct=Math.max(1,Math.min(50,parseInt(d.cotas)||1));
+  return{id,pago:d.pago===true,nome:d.nome,email:d.email,primeiro:String(d.primeiro||'Apostador').slice(0,30),hash:String(d.hash||'').slice(0,6),dezenas:dz.slice(0,MAX),cotas:ct,valor:ct*COTA,criado:+d.criado||0};
+}
+
+function render(){
+  const conf=apostas.filter(a=>pagos[a.id]).reduce((s,a)=>s+a.valor,0);
+  const prev=apostas.reduce((s,a)=>s+a.valor,0);
+  $('mConf').textContent=brl(conf);$('mPrev').textContent=brl(prev);
+  $('mPess').textContent=apostas.length;$('mCotas').textContent=apostas.reduce((s,a)=>s+a.cotas,0);
+
+  const p=plano(conf);
+  const li=[`Arrecadado: <b>${brl(conf)}</b>`,`Com isso fazemos: <b>${planoTxt(p)}</b>`];
+  if(p.n)li.push(`Sobra: ${brl(p.sobra)}`,`Chance de acertar a sena: <b>${chance(p.combos)}</b>`);
+  $('plan').innerHTML=li.map(x=>`<li>${x}</li>`).join('');
+  const pp=plano(prev);
+  $('planPrev').textContent=prev>conf?`Se todos os pendentes pagarem (${brl(prev)}): ${planoTxt(pp)}.`:'';
+
+  const alvo=p.n<7?7:p.n+1;
+  if(alvo>20){$('nTitle').textContent='Chegamos ao máximo de 20 dezenas!';$('nFalta').textContent='20 dezenas';$('nCotas').textContent='';return}
+  const falta=preco(alvo)-conf,base=p.n<7?0:preco(p.n);
+  $('nTitle').textContent=`Falta para o jogo de ${alvo} dezenas`;
+  $('nFalta').textContent=brl(falta);
+  const ct=Math.ceil(falta/COTA);
+  $('nCotas').textContent=`≈ ${ct} cota${ct>1?'s':''} de R$ 18 · o jogo de ${alvo} dezenas custa ${brl(preco(alvo))}`;
+  $('nBar').style.width=Math.max(2,Math.min(100,(conf-base)/(preco(alvo)-base)*100))+'%';
+  $('nFrom').textContent=p.n>=7?`${p.n} dezenas · ${brl(base)}`:brl(0);$('nTo').textContent=`${alvo} dezenas · ${brl(preco(alvo))}`;
+  $('oNow').textContent=chance(p.combos);
+  $('oNextL').textContent=`Com ${alvo} dezenas`;$('oNext').textContent=chance(C(alvo,6));
+  $('oMult').textContent=p.combos?`${(C(alvo,6)/p.combos).toLocaleString('pt-BR',{maximumFractionDigits:1})}× mais chances que hoje.`:`Um jogo de ${alvo} dezenas equivale a ${C(alvo,6)} apostas simples.`;
+
+  /* escada */
+  $('esc').innerHTML=Array.from({length:10},(_,i)=>i+6).map(n=>`<tr class="${n===p.n?'now':''}"><td>${n}</td><td>${brl(preco(n))}</td><td>${int(Math.ceil(preco(n)/COTA))}</td><td>1 em ${int(TOT/C(n,6))}</td></tr>`).join('');
+
+  /* votos */
+  const v=Array(61).fill(0);for(const a of apostas)for(const d of a.dezenas)v[d]+=a.cotas;
+  const ord=Array.from({length:60},(_,i)=>i+1).sort((a,b)=>v[b]-v[a]||a-b);
+  const N=Math.max(6,p.n||6),top=new Set(ord.slice(0,N).filter(d=>v[d]>0));
+  const mx=Math.max(1,...v);
+  $('heat').innerHTML=Array.from({length:60},(_,i)=>{const d=i+1,a=v[d]/mx;return`<div class="${top.has(d)?'top':''}" title="${v[d]} voto(s)" style="${v[d]?`background:rgb(32 152 105 / ${.15+a*.85});color:${a>.5?'#fff':'inherit'}`:''}">${pad(d)}</div>`}).join('');
+  $('jogoT').textContent=`Jogo do bolão (${N} dezenas mais votadas)`;
+  $('jogo').innerHTML=top.size?[...top].sort((a,b)=>a-b).map(d=>`<span>${pad(d)}</span>`).join(''):'<p class="hint">Aparece quando chegarem as primeiras apostas.</p>';
+
+  drawLista();
+}
+
+function drawLista(){
+  $('thAc').hidden=!admin;$('adminBadge').hidden=!admin;
+  const cols=admin?6:5;
+  if(!ready){return}
+  if(!apostas.length){$('tbody').innerHTML=`<tr><td colspan="${cols}" class="empty">Ninguém apostou ainda. Seja o primeiro!</td></tr>`;return}
+  $('tbody').innerHTML=[...apostas].sort((a,b)=>b.criado-a.criado).map(a=>{
+    const c=contatos[a.id],pg=!!pagos[a.id];
+    return`<tr><td class="who"><strong>${esc(a.primeiro)}</strong><code>#${esc(a.hash)}</code>${admin&&c?`<small>${esc(c.nome)} · ${esc(c.email)}</small>`:''}</td>
+    <td><div class="chips">${a.dezenas.map(d=>`<span>${pad(d)}</span>`).join('')}</div></td>
+    <td>${a.cotas}</td><td>${brl(a.valor)}</td>
+    <td><span class="st ${pg?'ok':'pend'}">${pg?'Pago':'Aguardando PIX'}</span></td>
+    ${admin?`<td><div class="acts"><button type="button" class="btn ${pg?'':'pri'}" data-a="pag" data-id="${esc(a.id)}">${pg?'Desfazer':'Confirmar pagamento'}</button><button type="button" class="btn del ${sure===a.id?'sure':''}" data-a="del" data-id="${esc(a.id)}">${sure===a.id?'Excluir de vez?':'Excluir'}</button></div></td>`:''}</tr>`;
+  }).join('');
+}
+
+
+/* servidor (Google Apps Script) */
+async function api(params,body){
+  if(!API_URL)throw new Error('sem_url');
+  const r=body
+    ?await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)})
+    :await fetch(API_URL+'?'+new URLSearchParams(params||{}));
+  return r.json();
+}
+async function carregar(){
+  try{
+    const j=admin?await api({action:'admin',senha}):await api({});
+    if(!j.ok){if(j.erro==='senha'){sairAdmin();return carregar()}throw 0}
+    apostas=(j.apostas||[]).map(x=>limpa(x,String(x.id)));
+    pagos={};contatos={};
+    for(const a of apostas){if(a.pago)pagos[a.id]=true;if(admin)contatos[a.id]={nome:String(a.nome||''),email:String(a.email||'')}}
+    ready=true;render();
+  }catch(e){
+    if(!ready){const t=API_URL?'Não consegui carregar a lista agora. Tente recarregar a página.':'A lista ainda não foi ligada à planilha (falta a URL do Apps Script).';
+      $('tbody').innerHTML=`<tr><td colspan="6" class="empty">${t}</td></tr>`;$('plan').innerHTML=`<li>${t}</li>`}
+  }
+}
+
+/* ações do organizador */
+$('tbody').addEventListener('click',async e=>{
+  const b=e.target.closest('button[data-a]');if(!b||!admin)return;
+  const id=b.dataset.id;
+  if(b.dataset.a==='del'&&sure!==id){sure=id;drawLista();return}
+  b.disabled=true;
+  try{
+    const j=b.dataset.a==='pag'
+      ?await api(null,{action:'pagar',id,pago:!pagos[id],senha})
+      :await api(null,{action:'excluir',id,senha});
+    if(!j.ok)throw 0;
+    sure=null;await carregar();
+  }catch(err){b.disabled=false;alertMsg('Não foi possível salvar. Tente de novo.')}
+});
+function alertMsg(t){const m=document.createElement('div');m.className='msg err';m.textContent=t;$('vLista').prepend(m);setTimeout(()=>m.remove(),6000)}
+
+/* login */
+function sairAdmin(){admin=false;senha='';contatos={};try{sessionStorage.removeItem('bolaoAdm')}catch{}}
+$('adm').onclick=()=>{if(admin){location.hash='#apostadores';return}$('dMsg').textContent='';$('dMsg').className='';$('senha').value='';$('dlg').showModal()};
+$('dlgX').onclick=()=>$('dlg').close();
+$('dlgF').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const s=$('senha').value.trim();
+  try{
+    const j=await api({action:'admin',senha:s});
+    if(!j.ok){$('dMsg').className='msg err';$('dMsg').textContent='Senha incorreta.';return}
+    admin=true;senha=s;try{sessionStorage.setItem('bolaoAdm',s)}catch{}
+    $('dlg').close();location.hash='#apostadores';carregar();
+  }catch{$('dMsg').className='msg err';$('dMsg').textContent='Não consegui falar com o servidor.'}
+});
+$('sair').onclick=()=>{sairAdmin();carregar()};
+try{const s=sessionStorage.getItem('bolaoAdm');if(s){admin=true;senha=s}}catch{}
+
+/* envio */
+const fmsg=(t,ok)=>{$('fMsg').className='msg '+(ok?'ok':'err');$('fMsg').textContent=t};
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const nome=$('nome').value.trim().replace(/\s+/g,' '),email=$('email').value.trim().toLowerCase();
+  if(nome.length<3)return fmsg('Preencha seu nome completo.');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return fmsg('Confira o e-mail.');
+  if(sel.size<MIN)return fmsg(`Marque pelo menos ${MIN} dezenas no volante.`);
+  $('enviar').disabled=true;
+  try{
+    const j=await api(null,{action:'add',nome,email,dezenas:[...sel],cotas});
+    if(!j.ok)return fmsg(j.erro||'Não consegui registrar. Tente de novo.');
+    const a=j.aposta;
+    fmsg(`Aposta registrada! Agora faça o PIX de ${brl(a.valor)} e mande o comprovante no WhatsApp. Seu código na lista: ${a.primeiro} #${a.hash}.`,true);
+    sel=new Set();drawSel();$('nome').value='';$('email').value='';
+    try{localStorage.removeItem('bolaoRasc')}catch{}
+    carregar();
+  }catch(err){fmsg('Não consegui falar com o servidor. Confira sua internet e tente de novo.')}
+  finally{$('enviar').disabled=false}
+});
+
+/* abas */
+function route(){
+  const l=location.hash==='#apostadores';
+  $('vApostar').hidden=l;$('vLista').hidden=!l;
+  $('tA').removeAttribute('aria-current');$('tL').removeAttribute('aria-current');
+  $(l?'tL':'tA').setAttribute('aria-current','page');
+}
+addEventListener('hashchange',route);route();
+
+/* rascunho do formulário neste aparelho */
+try{const d=JSON.parse(localStorage.getItem('bolaoRasc')||'{}');if(d.n)$('nome').value=d.n;if(d.e)$('email').value=d.e;if(d.c)cotas=Math.max(1,Math.min(50,+d.c||1));if(Array.isArray(d.s))sel=new Set(d.s.map(Number).filter(n=>n>=1&&n<=60).slice(0,MAX))}catch{}
+const salvaRasc=()=>{try{localStorage.setItem('bolaoRasc',JSON.stringify({n:$('nome').value,e:$('email').value,c:cotas,s:[...sel]}))}catch{}};
+addEventListener('input',salvaRasc);addEventListener('click',()=>setTimeout(salvaRasc,0));
+drawSel();drawCotas();render();
+carregar();setInterval(()=>{if(!document.hidden)carregar()},30000);
+}
+</script>
+</body>
+</html>
