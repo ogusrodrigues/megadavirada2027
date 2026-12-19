@@ -25,7 +25,7 @@ button,input{font:inherit}button{cursor:pointer}:focus-visible{outline:3px solid
 <style>
 header{background:radial-gradient(ellipse at 45% 25%,#1aa774 0,#0b6b52 32%,#0b3a7a 72%,#061a3a 100%);color:#fff;position:relative;overflow:hidden;isolation:isolate}
 #fogos,.chuva{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-header .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:center;padding-block:26px 30px;position:relative;z-index:1}
+header .wrap{padding-block:30px 36px;position:relative;z-index:1}
 header .tag{display:inline-block;background:#ffffff1f;border:1px solid #ffe08a88;color:#ffe9a8;font-weight:700;border-radius:20px;padding:3px 12px;font-size:14px}
 .titulo{margin:14px 0 4px;font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:800;line-height:.88;text-transform:uppercase}
 .titulo small{display:block;font:700 clamp(22px,3.6vw,32px)/1 Barlow,sans-serif;text-transform:none;color:#fff;margin-bottom:6px;letter-spacing:.5px}
@@ -43,25 +43,11 @@ header p{margin:14px 0 0;color:#e1efe9;max-width:44ch}
 .facts div{font-size:14px;color:#d6ebe2}.facts strong{display:block;font:700 26px/1 "Barlow Condensed",Barlow,sans-serif;color:#ffe27a}
 .prazo{margin-top:14px;display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center;background:#0006;border:1.5px dashed #ffe27a;border-radius:12px;padding:8px 14px;font-weight:600}
 .prazo strong{font:800 22px "Barlow Condensed",Barlow,sans-serif;color:#ffe27a}
-.palco{position:relative}
-.palco svg{width:100%;height:auto;display:block;max-height:330px}
-.spin{transform-origin:150px 120px;animation:gira 5s linear infinite}
-.gaiola{transform-origin:150px 120px;animation:gaiola 2.5s ease-in-out infinite alternate}
-.queda{animation:queda 3.2s cubic-bezier(.5,0,.6,1) infinite}
-.manivela{transform-origin:252px 120px;animation:gira 1.6s linear infinite}
-@keyframes gira{to{transform:rotate(360deg)}}
-@keyframes gaiola{from{transform:scaleX(1)}to{transform:scaleX(.55)}}
-@keyframes queda{0%,15%{transform:translate(0,0);opacity:0}20%{opacity:1}55%{transform:translate(52px,62px)}75%,100%{transform:translate(104px,92px);opacity:1}}
-.sorteadas{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:6px}
-.sorteadas span{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:800 22px "Barlow Condensed",Barlow,sans-serif;color:#062014;background:radial-gradient(circle at 32% 28%,#fff 0 14%,var(--mint) 46%,#12a37a 100%);box-shadow:0 6px 14px #0006;transform:scale(0);animation:pop .5s cubic-bezier(.3,1.6,.6,1) forwards}
-.sorteadas span:nth-child(even){background:radial-gradient(circle at 32% 28%,#fff 0 14%,#9cc8ff 46%,#1565d8 100%);color:#061a3a}
-@keyframes pop{to{transform:scale(1)}}
 .moeda{position:absolute;top:-60px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6c4 0 10%,#ffd54a 35%,#c98d0c 75%,#8f5c00 100%);box-shadow:inset 0 0 0 3px #f7d46a99,0 4px 10px #0006;animation:cai linear infinite}
 .moeda::after{content:"$";position:absolute;inset:0;display:grid;place-items:center;font:800 60% "Barlow Condensed",sans-serif;color:#a86f00}
 .bilhete{position:absolute;top:-80px;width:34px;height:52px;border-radius:3px;background:linear-gradient(#12a37a 0 22%,#fff 22%);box-shadow:0 4px 10px #0005;animation:cai linear infinite}
 .bilhete::after{content:"";position:absolute;left:5px;right:5px;top:18px;bottom:6px;background:repeating-linear-gradient(#cfe3da 0 2px,transparent 2px 6px)}
 @keyframes cai{0%{transform:translateY(0) rotate(0) scaleX(1)}50%{transform:translateY(45vh) rotate(180deg) scaleX(.35)}100%{transform:translateY(105vh) rotate(360deg) scaleX(1)}}
-@media(max-width:760px){header .wrap{grid-template-columns:1fr}.palco svg{max-height:220px}}
 </style>
 <header>
   <canvas id="fogos" aria-hidden="true"></canvas>
@@ -82,24 +68,7 @@ header p{margin:14px 0 0;color:#e1efe9;max-width:44ch}
       </div>
       <div class="prazo" id="prazo" role="status"><span>Inscrições até</span><strong>29/12</strong><span id="prazoFalta"></span></div>
     </div>
-    <div class="palco" aria-hidden="true">
-      <svg viewBox="0 0 320 300">
-        <ellipse cx="150" cy="226" rx="120" ry="12" fill="#0005"/>
-        <path d="M104 226 L124 196 H176 L196 226 Z" fill="#12a37a"/>
-        <rect x="140" y="196" width="20" height="18" fill="#0b6e52"/>
-        <circle cx="150" cy="120" r="94" fill="#ffffff14" stroke="#cfe0f5" stroke-width="3"/>
-        <g class="spin" id="globo"></g>
-        <g class="gaiola" fill="none" stroke="#cfe0f5" stroke-opacity=".55" stroke-width="2">
-          <ellipse cx="150" cy="120" rx="94" ry="94"/><ellipse cx="150" cy="120" rx="62" ry="94"/><ellipse cx="150" cy="120" rx="28" ry="94"/>
-        </g>
-        <g fill="none" stroke="#cfe0f5" stroke-opacity=".35" stroke-width="1.5"><path d="M60 92 Q150 106 240 92"/><path d="M58 148 Q150 162 242 148"/></g>
-        <line x1="244" y1="120" x2="260" y2="120" stroke="#cfe0f5" stroke-width="5"/>
-        <g class="manivela"><line x1="252" y1="120" x2="252" y2="96" stroke="#7ed957" stroke-width="5" stroke-linecap="round"/><circle cx="252" cy="96" r="6" fill="#7ed957"/></g>
-        <path d="M196 198 Q236 230 296 238" fill="none" stroke="#9cc8ff" stroke-width="10" stroke-linecap="round" stroke-opacity=".5"/>
-        <g class="queda"><circle cx="192" cy="190" r="13" fill="#8ff0c4" stroke="#12a37a" stroke-width="2"/><text x="192" y="195" text-anchor="middle" font-family="Barlow Condensed" font-weight="800" font-size="14" fill="#062014" id="bolaQ">27</text></g>
-      </svg>
-      <div class="sorteadas" id="sorteadas"></div>
-    </div>
+  </div>
   </div>
 </header>
 
@@ -346,12 +315,6 @@ const sha=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new T
 
 let sel=new Set(),cotas=1,apostas=[],pagos={},contatos={},admin=false,senha='',ready=false,sure=null;
 
-/* cabeçalho: globo, bolas sorteadas e céu */
-const sorte=[];while(sorte.length<6){const n=1+Math.floor(Math.random()*60);if(!sorte.includes(n))sorte.push(n)}
-$('sorteadas').innerHTML=sorte.sort((a,b)=>a-b).map((n,i)=>`<span style="animation-delay:${.4+i*.35}s">${pad(n)}</span>`).join('');
-$('bolaQ').textContent=pad(sorte[0]);
-const cores=['#8ff0c4','#9cc8ff','#7ed957','#ffffff','#5fd3a8'];
-$('globo').innerHTML=Array.from({length:16},(_,i)=>{const ang=i*2.39996,r=Math.sqrt((i+.6)/16)*72,x=150+Math.cos(ang)*r,y=120+Math.sin(ang)*r;return`<g><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="11" fill="${cores[i%5]}"/><text x="${x.toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="middle" font-family="Barlow Condensed" font-weight="800" font-size="11" fill="#062014">${pad(1+((i*17)%60))}</text></g>`}).join('');
 /* moedas e bilhetes caindo */
 $('chuva').innerHTML=Array.from({length:14},(_,i)=>{const x=(i*29+7)%100,d=(6+(i*7)%7).toFixed(1),dl=(-(i*1.3)%9).toFixed(1);
   return i%4===3?`<div class="bilhete" style="left:${x}%;animation-duration:${(+d+3)}s;animation-delay:${dl}s;opacity:.8"></div>`
