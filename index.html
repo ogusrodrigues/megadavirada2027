@@ -219,7 +219,9 @@ input[type=text],input[type=email],input[type=password]{width:100%;min-height:46
       <input type="text" id="nome" autocomplete="name" required>
       <label for="email">E-mail</label>
       <input type="email" id="email" autocomplete="email" required>
-      <p class="hint">Na lista pública aparece só seu primeiro nome e um código. O e-mail fica visível apenas para o organizador.</p>
+      <label for="tel">Telefone com DDD</label>
+      <input type="tel" id="tel" autocomplete="tel-national" inputmode="tel" placeholder="(11) 91234-5678" maxlength="16" required>
+      <p class="hint">Na lista pública aparece só seu primeiro nome e um código. E-mail e telefone ficam visíveis apenas para o organizador.</p>
       <label id="cl">Quantidade de cotas</label>
       <div class="step" role="group" aria-labelledby="cl">
         <button type="button" id="menos" aria-label="Menos uma cota">−</button>
@@ -251,7 +253,7 @@ input[type=text],input[type=email],input[type=password]{width:100%;min-height:46
 table{width:100%;border-collapse:collapse}
 th{text-align:left;font-size:13px;color:var(--soft);font-weight:600;padding:8px;border-bottom:2px solid var(--line)}
 td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
-.who strong{font-size:18px}.who code{font-size:13px;color:var(--soft);margin-left:6px}.who small{display:block;color:var(--soft);font-size:13px}
+.who strong{font-size:18px}.who code{font-size:13px;color:var(--soft);margin-left:6px}.who small{display:block;color:var(--soft);font-size:13px}.who a{color:var(--blue)}
 .chips{display:flex;flex-wrap:wrap;gap:4px}
 .chips span{width:30px;height:30px;border-radius:50%;display:inline-grid;place-items:center;background:var(--mega);color:#fff;font:700 15px "Barlow Condensed",Barlow,sans-serif}
 .st{display:inline-block;border-radius:20px;padding:2px 10px;font-weight:700;font-size:14px}
@@ -435,7 +437,7 @@ function planoTxt(p){
 function limpa(d,id){
   const dz=Array.isArray(d.dezenas)?[...new Set(d.dezenas.map(Number).filter(n=>Number.isInteger(n)&&n>=1&&n<=60))].sort((a,b)=>a-b):[];
   const ct=Math.max(1,Math.min(50,parseInt(d.cotas)||1));
-  return{id,pago:d.pago===true,nome:d.nome,email:d.email,primeiro:String(d.primeiro||'Apostador').slice(0,30),hash:String(d.hash||'').slice(0,6),dezenas:dz.slice(0,MAX),cotas:ct,valor:ct*COTA,criado:+d.criado||0};
+  return{id,pago:d.pago===true,nome:d.nome,email:d.email,telefone:d.telefone,primeiro:String(d.primeiro||'Apostador').slice(0,30),hash:String(d.hash||'').slice(0,6),dezenas:dz.slice(0,MAX),cotas:ct,valor:ct*COTA,criado:+d.criado||0};
 }
 
 function render(){
@@ -486,7 +488,7 @@ function drawLista(){
   if(!apostas.length){$('tbody').innerHTML=`<tr><td colspan="${cols}" class="empty">Ninguém apostou ainda. Seja o primeiro!</td></tr>`;return}
   $('tbody').innerHTML=[...apostas].sort((a,b)=>b.criado-a.criado).map(a=>{
     const c=contatos[a.id],pg=!!pagos[a.id];
-    return`<tr><td class="who"><strong>${esc(a.primeiro)}</strong><code>#${esc(a.hash)}</code>${admin&&c?`<small>${esc(c.nome)} · ${esc(c.email)}</small>`:''}</td>
+    return`<tr><td class="who">${admin&&c?`<strong>${esc(c.nome)}</strong><small>${esc(c.email)}${c.tel?` · <a href="https://wa.me/55${esc(c.tel)}" target="_blank" rel="noopener">${esc(fmtTel(c.tel))}</a>`:''}</small><small>Na lista pública: ${esc(a.primeiro)} #${esc(a.hash)}</small>`:`<strong>${esc(a.primeiro)}</strong><code>#${esc(a.hash)}</code>`}</td>
     <td><div class="chips">${a.dezenas.map(d=>`<span>${pad(d)}</span>`).join('')}</div></td>
     <td>${a.cotas}</td><td>${brl(a.valor)}</td>
     <td><span class="st ${pg?'ok':'pend'}">${pg?'Pago':'Aguardando PIX'}</span></td>
@@ -509,7 +511,7 @@ async function carregar(){
     if(!j.ok){if(j.erro==='senha'){sairAdmin();return carregar()}throw 0}
     apostas=(j.apostas||[]).map(x=>limpa(x,String(x.id)));
     pagos={};contatos={};
-    for(const a of apostas){if(a.pago)pagos[a.id]=true;if(admin)contatos[a.id]={nome:String(a.nome||''),email:String(a.email||'')}}
+    for(const a of apostas){if(a.pago)pagos[a.id]=true;if(admin)contatos[a.id]={nome:String(a.nome||''),email:String(a.email||''),tel:digitos(String(a.telefone||''))}}
     ready=true;render();
   }catch(e){
     if(!ready){const t=API_URL?'Não consegui carregar a lista agora. Tente recarregar a página.':'A lista ainda não foi ligada à planilha (falta a URL do Apps Script).';
@@ -550,6 +552,11 @@ $('dlgF').addEventListener('submit',async e=>{
 $('sair').onclick=()=>{sairAdmin();carregar()};
 try{const s=sessionStorage.getItem('bolaoAdm');if(s){admin=true;senha=s}}catch{}
 
+/* máscara do telefone */
+const digitos=v=>v.replace(/\D/g,'').slice(0,11);
+const fmtTel=d=>d.length<3?d:d.length<7?`(${d.slice(0,2)}) ${d.slice(2)}`:d.length<11?`(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`:`(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`;
+$('tel').addEventListener('input',()=>{$('tel').value=fmtTel(digitos($('tel').value))});
+
 /* envio */
 const fmsg=(t,ok)=>{$('fMsg').className='msg '+(ok?'ok':'err');$('fMsg').textContent=t};
 $('form').addEventListener('submit',async e=>{
@@ -558,14 +565,16 @@ $('form').addEventListener('submit',async e=>{
   const nome=$('nome').value.trim().replace(/\s+/g,' '),email=$('email').value.trim().toLowerCase();
   if(nome.length<3)return fmsg('Preencha seu nome completo.');
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return fmsg('Confira o e-mail.');
+  const tel=digitos($('tel').value);
+  if(!/^[1-9][1-9]\d{8,9}$/.test(tel))return fmsg('Informe o telefone com DDD, ex.: (11) 91234-5678.');
   if(sel.size<MIN)return fmsg(`Marque pelo menos ${MIN} dezenas no volante.`);
   $('enviar').disabled=true;
   try{
-    const j=await api(null,{action:'add',nome,email,dezenas:[...sel],cotas});
+    const j=await api(null,{action:'add',nome,email,telefone:tel,dezenas:[...sel],cotas});
     if(!j.ok)return fmsg(j.erro||'Não consegui registrar. Tente de novo.');
     const a=j.aposta;
     fmsg(`Aposta registrada! Agora faça o PIX de ${brl(a.valor)} e mande o comprovante no WhatsApp. Seu código na lista: ${a.primeiro} #${a.hash}.`,true);
-    sel=new Set();drawSel();$('nome').value='';$('email').value='';
+    sel=new Set();drawSel();$('nome').value='';$('email').value='';$('tel').value='';
     try{localStorage.removeItem('bolaoRasc')}catch{}
     carregar();
   }catch(err){fmsg('Não consegui falar com o servidor. Confira sua internet e tente de novo.')}
@@ -582,8 +591,8 @@ function route(){
 addEventListener('hashchange',route);route();
 
 /* rascunho do formulário neste aparelho */
-try{const d=JSON.parse(localStorage.getItem('bolaoRasc')||'{}');if(d.n)$('nome').value=d.n;if(d.e)$('email').value=d.e;if(d.c)cotas=Math.max(1,Math.min(50,+d.c||1));if(Array.isArray(d.s))sel=new Set(d.s.map(Number).filter(n=>n>=1&&n<=60).slice(0,MAX))}catch{}
-const salvaRasc=()=>{try{localStorage.setItem('bolaoRasc',JSON.stringify({n:$('nome').value,e:$('email').value,c:cotas,s:[...sel]}))}catch{}};
+try{const d=JSON.parse(localStorage.getItem('bolaoRasc')||'{}');if(d.n)$('nome').value=d.n;if(d.e)$('email').value=d.e;if(d.t)$('tel').value=d.t;if(d.c)cotas=Math.max(1,Math.min(50,+d.c||1));if(Array.isArray(d.s))sel=new Set(d.s.map(Number).filter(n=>n>=1&&n<=60).slice(0,MAX))}catch{}
+const salvaRasc=()=>{try{localStorage.setItem('bolaoRasc',JSON.stringify({n:$('nome').value,e:$('email').value,t:$('tel').value,c:cotas,s:[...sel]}))}catch{}};
 addEventListener('input',salvaRasc);addEventListener('click',()=>setTimeout(salvaRasc,0));
 drawSel();drawCotas();render();
 if(fechado()){$('enviar').disabled=true;$('enviar').textContent='Inscrições encerradas em 29/12';for(const el of $('form').querySelectorAll('input,button:not(#copy)'))el.disabled=true;for(const b of $('nums').children)b.disabled=true;$('surp').disabled=true;$('limpar').disabled=true}

@@ -18,7 +18,7 @@ const SENHA = 'GUSMEGASENA2027';
 const COTA = 18;
 const ABA = 'Apostas';
 const FIM = new Date('2026-12-30T00:00:00-03:00').getTime(); // inscrições até 29/12, 23h59
-const CAB = ['id', 'criado', 'nome', 'email', 'primeiro', 'hash', 'dezenas', 'cotas', 'valor', 'pago', 'pago_em'];
+const CAB = ['id', 'criado', 'nome', 'email', 'primeiro', 'hash', 'dezenas', 'cotas', 'valor', 'pago', 'pago_em', 'telefone'];
 
 function aba_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -56,7 +56,7 @@ function publico_(r, comContato) {
     valor: Number(r.valor) || 0,
     pago: r.pago === true || String(r.pago).toUpperCase() === 'TRUE' || String(r.pago).toUpperCase() === 'SIM',
   };
-  if (comContato) { o.nome = String(r.nome); o.email = String(r.email); }
+  if (comContato) { o.nome = String(r.nome); o.email = String(r.email); o.telefone = String(r.telefone || ''); }
   return o;
 }
 
@@ -99,9 +99,11 @@ function add_(b) {
   const nome = String(b.nome || '').trim().replace(/\s+/g, ' ').slice(0, 80);
   const email = String(b.email || '').trim().toLowerCase().slice(0, 120);
   const dz = [...new Set((b.dezenas || []).map(Number).filter(n => Number.isInteger(n) && n >= 1 && n <= 60))].sort((x, y) => x - y);
+  const telefone = String(b.telefone || '').replace(/\D/g, '');
   const cotas = Math.max(1, Math.min(50, parseInt(b.cotas, 10) || 1));
   if (nome.length < 3) return { ok: false, erro: 'Preencha o nome completo.' };
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { ok: false, erro: 'E-mail inválido.' };
+  if (!/^[1-9][1-9]\d{8,9}$/.test(telefone)) return { ok: false, erro: 'Informe o telefone com DDD.' };
   if (dz.length < 6 || dz.length > 10) return { ok: false, erro: 'Marque de 6 a 10 dezenas.' };
   const p1 = nome.split(' ')[0];
   const primeiro = p1.charAt(0).toUpperCase() + p1.slice(1).toLowerCase();
@@ -109,7 +111,7 @@ function add_(b) {
   const id = Utilities.getUuid().slice(0, 8);
   const criado = Date.now();
   // As dezenas são gravadas como texto para a planilha não convertê-las em número.
-  aba_().appendRow([id, criado, nome, email, primeiro, hash, "'" + dz.map(n => String(n).padStart(2, '0')).join(' '), cotas, cotas * COTA, false, '']);
+  aba_().appendRow([id, criado, nome, email, primeiro, hash, "'" + dz.map(n => String(n).padStart(2, '0')).join(' '), cotas, cotas * COTA, false, '', "'" + telefone]);
   return { ok: true, aposta: { id, primeiro, hash, cotas, valor: cotas * COTA } };
 }
 
