@@ -14,3 +14,8 @@ Site do bolão: volante de 60 dezenas, cotas de R$ 18, PIX, lista pública de ap
 
 A senha do organizador fica só no Apps Script. E-mails e nomes completos só aparecem para quem entra com a senha.
 Se mudar o `Code.gs`, faça **Implantar > Gerenciar implantações > Editar > Nova versão** para manter a mesma URL.
+
+## Jogos e resultado
+
+- Aba **Jogos**: os jogos que o organizador registra na área do organizador (aba "Jogos do bolão" do site).
+- Aba **Resultado**: depois do sorteio, preencher `concurso`, `data`, `dezenas` (6 números) e, quando a Caixa divulgar o rateio, `premio_sena`, `premio_quina`, `premio_quadra` (valor por ganhador). O site confere os acertos de cada jogo sozinho.

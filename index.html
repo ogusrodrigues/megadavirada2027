@@ -125,12 +125,13 @@ ul.plan{margin:0;padding-left:20px}ul.plan li{margin:6px 0}ul.plan b{color:var(-
 <style>
 nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 nav.tabs .wrap{display:flex;gap:6px;padding-block:8px}
-nav.tabs a{flex:1;text-align:center;text-decoration:none;color:var(--ink);font:700 20px "Barlow Condensed",Barlow,sans-serif;padding:10px;border-radius:10px;min-height:44px}
+nav.tabs a{flex:1;display:grid;place-items:center;line-height:1.1;text-align:center;text-decoration:none;color:var(--ink);font:700 20px "Barlow Condensed",Barlow,sans-serif;padding:10px;border-radius:10px;min-height:44px}
+@media(max-width:600px){nav.tabs a{font-size:17px;padding:8px 4px}}
 nav.tabs a[aria-current=page]{background:var(--mega);color:#fff}
 .view{padding-block:24px 40px}.view[hidden]{display:none}
 </style>
 <nav class="tabs" aria-label="Seções">
-  <div class="wrap"><a href="#apostar" id="tA">Fazer minha aposta</a><a href="#apostadores" id="tL">Apostadores</a></div>
+  <div class="wrap"><a href="#apostar" id="tA">Apostar</a><a href="#apostadores" id="tL">Apostadores</a><a href="#jogos" id="tJ">Jogos do bolão</a></div>
 </nav>
 
 <main>
@@ -263,6 +264,45 @@ td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
   </div>
 </section>
 
+<style>
+.res{background:radial-gradient(ellipse at 30% 0,#1aa774 0,#0b6b52 40%,#0b3a7a 100%);color:#fff;border-radius:16px;padding:20px;margin-bottom:22px}
+.res h3{font-size:24px;color:#d6ebe2}
+.res .vered{font:800 clamp(30px,6vw,44px)/1.05 "Barlow Condensed",Barlow,sans-serif;color:#ffe27a;margin:8px 0}
+.res p{margin:6px 0 0;color:#e1efe9}
+.sorteio{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.sorteio span{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font:800 24px "Barlow Condensed",Barlow,sans-serif;color:#3a2400;background:radial-gradient(circle at 32% 28%,#fffbe0 0 12%,#ffd75a 45%,#c98d0c 100%);box-shadow:0 6px 14px #0006}
+.bilh{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--mega);border-radius:12px;padding:14px 16px;margin-top:12px}
+.bilh.ganhou{border-left-color:#f2b81f;background:light-dark(#fff9e6,#2a2410)}
+.bt{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.bt strong{font:700 22px "Barlow Condensed",Barlow,sans-serif}
+.bt .hint{margin:0}
+.chips span.hit{background:#f2b81f;color:#3a2400;box-shadow:0 0 0 3px #ffe27a}
+.acertos{margin-top:8px;font-weight:600}
+.faixas{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.faixas span{border-radius:20px;padding:2px 10px;font-size:14px;font-weight:700;background:light-dark(#fff1c4,#3a2f0a);color:light-dark(#7a4c00,#ffe27a)}
+.aviso{background:var(--panel);border:1px dashed var(--line);border-radius:12px;padding:16px;color:var(--soft)}
+#jAdm{margin-top:24px;border:2px solid var(--blue)}
+#jAdm h3{font-size:24px}
+</style>
+<section class="view" id="vJogos" hidden aria-labelledby="jt">
+  <div id="resBox"></div>
+  <h2 id="jt">Jogos do bolão</h2>
+  <p class="hint" id="jInfo">Carregando…</p>
+  <div id="jLista"></div>
+  <div class="card" id="jAdm" hidden>
+    <h3>Registrar jogo feito na Caixa</h3>
+    <p class="hint" id="jLim"></p>
+    <label for="jNums">Dezenas do jogo (separadas por espaço)</label>
+    <input type="text" id="jNums" inputmode="numeric" autocomplete="off" placeholder="04 08 15 16 23 42">
+    <p class="hint" id="jConta">0 dezenas</p>
+    <div class="vtools">
+      <button type="button" class="btn" id="jTop">Usar as mais votadas</button>
+      <button type="button" class="btn pri" id="jAdd">Registrar jogo</button>
+    </div>
+    <div id="jMsg" role="status"></div>
+  </div>
+</section>
+
 <section class="fim" aria-labelledby="tt">
   <div class="card scroll">
     <h2 id="tt">Quanto custa cada jogo e qual a chance</h2>
@@ -316,6 +356,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sha=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
 
+let jogos=[],resultado=null,topOrd=[],sureJ=null;
 let sel=new Set(),cotas=1,apostas=[],pagos={},contatos={},admin=false,senha='',ready=false,sure=null;
 
 /* moedas e bilhetes caindo */
@@ -420,7 +461,8 @@ function render(){
   $('planPrev').textContent=prev>conf?`Se todos os pendentes pagarem (${brl(prev)}): ${planoTxt(pp)}.`:'';
 
   const alvo=p.n<7?7:p.n+1;
-  if(alvo>20){$('nTitle').textContent='Chegamos ao máximo de 20 dezenas!';$('nFalta').textContent='20 dezenas';$('nCotas').textContent='';return}
+  if(alvo>20){$('nTitle').textContent='Chegamos ao máximo de 20 dezenas!';$('nFalta').textContent='20 dezenas';$('nCotas').textContent=''}
+  else{
   const falta=preco(alvo)-conf,base=p.n<7?0:preco(p.n);
   $('nTitle').textContent=`Falta para o jogo de ${alvo} dezenas`;
   $('nFalta').textContent=brl(falta);
@@ -431,6 +473,7 @@ function render(){
   $('oNow').textContent=chance(p.combos);
   $('oNextL').textContent=`Com ${alvo} dezenas`;$('oNext').textContent=chance(C(alvo,6));
   $('oMult').textContent=p.combos?`${(C(alvo,6)/p.combos).toLocaleString('pt-BR',{maximumFractionDigits:1})}× mais chances que hoje.`:`Um jogo de ${alvo} dezenas equivale a ${C(alvo,6)} apostas simples.`;
+  }
 
   /* escada */
   $('esc').innerHTML=Array.from({length:15},(_,i)=>i+6).map(n=>`<tr class="${n===p.n?'now':''}"><td>${n}</td><td>${brl(preco(n))}</td><td>${int(Math.ceil(preco(n)/COTA))}</td><td>1 em ${int(TOT/C(n,6))}</td></tr>`).join('');
@@ -438,6 +481,7 @@ function render(){
   /* votos */
   const v=Array(61).fill(0);for(const a of apostas)for(const d of a.dezenas)v[d]+=a.cotas;
   const ord=Array.from({length:60},(_,i)=>i+1).sort((a,b)=>v[b]-v[a]||a-b);
+  topOrd=ord.filter(d=>v[d]>0);
   const N=Math.max(6,p.n||6),top=new Set(ord.slice(0,N).filter(d=>v[d]>0));
   const mx=Math.max(1,...v);
   $('heat').innerHTML=Array.from({length:60},(_,i)=>{const d=i+1,a=v[d]/mx;return`<div class="${top.has(d)?'top':''}" title="${v[d]} voto(s)" style="${v[d]?`background:rgb(18 163 122 / ${.15+a*.85});color:${a>.5?'#fff':'inherit'}`:''}">${pad(d)}</div>`}).join('');
@@ -445,7 +489,73 @@ function render(){
   $('jogo').innerHTML=top.size?[...top].sort((a,b)=>a-b).map(d=>`<span>${pad(d)}</span>`).join(''):'<p class="hint">Aparece quando chegarem as primeiras apostas.</p>';
 
   drawLista();
+  drawJogos();
 }
+
+/* jogos do bolão e conferência */
+const premios=(n,k)=>({sena:C(k,6),quina:C(k,5)*(n-k),quadra:C(k,4)*C(n-k,2)});
+const dzLista=v=>[...new Set((Array.isArray(v)?v:String(v||'').split(/[^0-9]+/)).map(Number).filter(n=>Number.isInteger(n)&&n>=1&&n<=60))].sort((a,b)=>a-b);
+function limiteJogo(){
+  const conf=apostas.filter(a=>pagos[a.id]).reduce((s,a)=>s+a.valor,0);
+  const gasto=jogos.reduce((s,j)=>s+preco(j.dezenas.length),0);
+  return{conf,gasto,max:Math.max(6,plano(conf).n||6)};
+}
+function drawJogos(){
+  const L=limiteJogo(),res=resultado&&resultado.dezenas.length===6?resultado:null,rs=new Set(res?res.dezenas:[]);
+  const vals={sena:+resultado?.premio_sena||0,quina:+resultado?.premio_quina||0,quadra:+resultado?.premio_quadra||0};
+  let tot={sena:0,quina:0,quadra:0},melhor=0;
+  const linhas=jogos.map((j,i)=>{
+    const k=j.dezenas.filter(d=>rs.has(d)).length,pr=premios(j.dezenas.length,k);
+    if(res){tot.sena+=pr.sena;tot.quina+=pr.quina;tot.quadra+=pr.quadra;melhor=Math.max(melhor,k)}
+    const ganhou=res&&(pr.sena||pr.quina||pr.quadra);
+    const fx=[['sena','Sena'],['quina','Quina'],['quadra','Quadra']].filter(([f])=>pr[f]).map(([f,nm])=>`<span>${pr[f]}× ${nm}${vals[f]?` · ${brl(pr[f]*vals[f])}`:''}</span>`).join('');
+    return`<div class="bilh${ganhou?' ganhou':''}"><div class="bt"><strong>Jogo ${i+1} · ${j.dezenas.length} dezenas</strong><span class="hint">${brl(preco(j.dezenas.length))}</span></div>
+      <div class="chips">${j.dezenas.map(d=>`<span class="${rs.has(d)?'hit':''}">${pad(d)}</span>`).join('')}</div>
+      ${res?`<div class="acertos">${k} acerto${k===1?'':'s'}${ganhou?' — premiado!':''}</div>${fx?`<div class="faixas">${fx}</div>`:''}`:''}
+      ${admin?`<div class="acts" style="margin-top:10px"><button type="button" class="btn del ${sureJ===j.id?'sure':''}" data-j="${esc(j.id)}">${sureJ===j.id?'Excluir jogo de vez?':'Excluir jogo'}</button></div>`:''}</div>`;
+  });
+  $('jLista').innerHTML=linhas.join('')||'<div class="aviso">Os jogos serão registrados pelo organizador depois que as inscrições fecharem, em 29/12, e aparecem aqui para todo mundo conferir.</div>';
+  $('jInfo').textContent=jogos.length?`${jogos.length} jogo${jogos.length>1?'s':''} registrado${jogos.length>1?'s':''} na Caixa · ${brl(L.gasto)} de ${brl(L.conf)} arrecadados.`:'Nenhum jogo registrado ainda.';
+  if(res){
+    const ganhamos=tot.sena||tot.quina||tot.quadra;
+    const premio=tot.sena*vals.sena+tot.quina*vals.quina+tot.quadra*vals.quadra;
+    const cotasPagas=apostas.filter(a=>pagos[a.id]).reduce((s,a)=>s+a.cotas,0);
+    const fx=[['sena','sena'],['quina','quina'],['quadra','quadra']].filter(([f])=>tot[f]).map(([f,nm])=>`${tot[f]} ${nm}${tot[f]>1?'s':''}`).join(', ');
+    $('resBox').innerHTML=`<div class="res"><h3>Resultado${resultado.concurso?` do concurso ${esc(resultado.concurso)}`:''}${resultado.data?` · ${esc(resultado.data)}`:''}</h3>
+      <div class="sorteio">${res.dezenas.map(d=>`<span>${pad(d)}</span>`).join('')}</div>
+      <div class="vered">${ganhamos?'Ganhamos!':'Não foi dessa vez'}</div>
+      <p>${ganhamos?`Fizemos ${fx}.`:jogos.length?`Nosso melhor jogo fez ${melhor} acerto${melhor===1?'':'s'}.`:'Nenhum jogo registrado.'}</p>
+      ${ganhamos&&premio?`<p><b>Prêmio do bolão: ${brl(premio)}</b>${cotasPagas?` · ${brl(premio/cotasPagas)} por cota`:''}</p>`:''}
+      ${ganhamos&&!premio?'<p>Os valores dos prêmios aparecem aqui assim que a Caixa divulgar o rateio.</p>':''}</div>`;
+  }else{
+    $('resBox').innerHTML=jogos.length?'<div class="aviso" style="margin-bottom:22px">Sorteio em 1º de janeiro de 2027. Assim que o resultado sair, a conferência de cada jogo aparece aqui.</div>':'';
+  }
+  $('jAdm').hidden=!admin;
+  if(admin)$('jLim').textContent=`Cada jogo pode ter de 6 a ${L.max} dezenas, pelo valor confirmado de ${brl(L.conf)}. Já usado: ${brl(L.gasto)} · saldo: ${brl(L.conf-L.gasto)}.`;
+}
+const jmsg=(t,ok)=>{$('jMsg').className='msg '+(ok?'ok':'err');$('jMsg').textContent=t};
+$('jNums').addEventListener('input',()=>{const d=dzLista($('jNums').value);$('jConta').textContent=`${d.length} dezena${d.length===1?'':'s'}${d.length?`: ${d.map(pad).join(' ')} · ${d.length>=6&&d.length<=20?brl(preco(d.length)):''}`:''}`});
+$('jTop').onclick=()=>{const L=limiteJogo();const t=topOrd.slice(0,L.max).sort((a,b)=>a-b);$('jNums').value=t.map(pad).join(' ');$('jNums').dispatchEvent(new Event('input'))};
+$('jAdd').onclick=async()=>{
+  const d=dzLista($('jNums').value),L=limiteJogo();
+  if(d.length<6)return jmsg('O jogo precisa de pelo menos 6 dezenas diferentes, de 01 a 60.');
+  if(d.length>L.max)return jmsg(`Pelo valor arrecadado, o máximo agora é ${L.max} dezenas.`);
+  $('jAdd').disabled=true;
+  try{const j=await api(null,{action:'addJogo',dezenas:d,senha});if(!j.ok)throw 0;
+    $('jNums').value='';$('jConta').textContent='0 dezenas';
+    jmsg(preco(d.length)>L.conf-L.gasto?`Jogo registrado. Atenção: ele custa ${brl(preco(d.length))} e o saldo era ${brl(L.conf-L.gasto)}.`:'Jogo registrado e visível para todos.',true);
+    await carregar();
+  }catch{jmsg('Não consegui salvar o jogo. Confira se o script foi atualizado e tente de novo.')}
+  finally{$('jAdd').disabled=false}
+};
+$('jLista').addEventListener('click',async e=>{
+  const b=e.target.closest('button[data-j]');if(!b||!admin)return;
+  const id=b.dataset.j;
+  if(sureJ!==id){sureJ=id;drawJogos();return}
+  b.disabled=true;
+  try{const j=await api(null,{action:'excluirJogo',id,senha});if(!j.ok)throw 0;sureJ=null;await carregar()}
+  catch{b.disabled=false;jmsg('Não consegui excluir o jogo.')}
+});
 
 function drawLista(){
   $('thAc').hidden=!admin;$('adminBadge').hidden=!admin;
@@ -476,6 +586,8 @@ async function carregar(){
     const j=admin?await api({action:'admin',senha}):await api({});
     if(!j.ok){if(j.erro==='senha'){sairAdmin();return carregar()}throw 0}
     apostas=(j.apostas||[]).map(x=>limpa(x,String(x.id)));
+    jogos=(j.jogos||[]).map(x=>({id:String(x.id),criado:+x.criado||0,dezenas:dzLista(x.dezenas)})).filter(x=>x.dezenas.length>=6).sort((a,b)=>a.criado-b.criado);
+    resultado=j.resultado?{...j.resultado,dezenas:dzLista(j.resultado.dezenas)}:null;
     pagos={};contatos={};
     for(const a of apostas){if(a.pago)pagos[a.id]=true;if(admin)contatos[a.id]={nome:String(a.nome||''),email:String(a.email||''),tel:digitos(String(a.telefone||''))}}
     ready=true;render();
@@ -549,10 +661,10 @@ $('form').addEventListener('submit',async e=>{
 
 /* abas */
 function route(){
-  const l=location.hash==='#apostadores';
-  $('vApostar').hidden=l;$('vLista').hidden=!l;
-  $('tA').removeAttribute('aria-current');$('tL').removeAttribute('aria-current');
-  $(l?'tL':'tA').setAttribute('aria-current','page');
+  const h=location.hash,v=h==='#apostadores'?'L':h==='#jogos'?'J':'A';
+  $('vApostar').hidden=v!=='A';$('vLista').hidden=v!=='L';$('vJogos').hidden=v!=='J';
+  for(const t of['tA','tL','tJ'])$(t).removeAttribute('aria-current');
+  $('t'+v).setAttribute('aria-current','page');
 }
 addEventListener('hashchange',route);route();
 
