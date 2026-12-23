@@ -79,6 +79,11 @@ header p{margin:14px 0 0;color:#e1efe9;max-width:44ch}
 .kpis div{font-size:14px;color:var(--soft)}.kpis strong{display:block;font:700 34px/1.05 "Barlow Condensed",Barlow,sans-serif;color:var(--ink)}
 .kpis .big strong{color:var(--mega);font-size:44px}
 ul.plan{margin:0;padding-left:20px}ul.plan li{margin:6px 0}ul.plan b{color:var(--mega)}
+ol.cascata{list-style:none;margin:8px 0 4px;padding:0;border-left:3px solid var(--mega)}
+ol.cascata li{position:relative;margin:0;padding:6px 0 6px 18px}
+ol.cascata li::before{content:"";position:absolute;left:-7px;top:13px;width:11px;height:11px;border-radius:50%;background:var(--mega)}
+ol.cascata li+li{margin-left:14px}ol.cascata li+li+li{margin-left:28px}ol.cascata li+li+li+li{margin-left:42px}
+ol.cascata span{display:block;font-size:14px;color:var(--soft)}
 .next{background:var(--deep);color:#fff;border-radius:14px;padding:20px}
 .next h3{font-size:26px;margin-bottom:6px}
 .next .falta{font:800 54px/1 "Barlow Condensed",Barlow,sans-serif;color:var(--mint)}
@@ -426,18 +431,18 @@ $('copy').onclick=async()=>{
 };
 
 /* plano de jogo */
+/* cascata: 1 jogo com o máximo de dezenas; o que sobra vai para jogos de (n-1) dezenas, depois (n-2)... até 6 */
 function plano(T){
   let n=0;for(let k=6;k<=20;k++)if(preco(k)<=T)n=k;
-  if(!n)return{n:0,extra:0,sobra:T,combos:0};
-  const r=T-preco(n),extra=Math.floor(r/SIMP);
-  return{n,extra,sobra:r-extra*SIMP,combos:C(n,6)+extra};
+  if(!n)return{n:0,jogos:[],sobra:T,combos:0};
+  let r=T-preco(n);const jogos=[{k:n,qtd:1}];
+  for(let k=n-1;k>=6;k--){const q=Math.floor(r/preco(k));if(q){jogos.push({k,qtd:q});r-=q*preco(k)}}
+  return{n,jogos,sobra:r,combos:jogos.reduce((s,j)=>s+j.qtd*C(j.k,6),0)};
 }
 const chance=c=>c?`1 em ${int(TOT/c)}`:'—';
 function planoTxt(p){
   if(!p.n)return'ainda não dá para nenhum jogo';
-  let s=`1 jogo de ${p.n} dezenas (${brl(preco(p.n))})`;
-  if(p.extra)s+=` + ${p.extra} jogo${p.extra>1?'s':''} de 6 dezenas (${brl(p.extra*SIMP)})`;
-  return s;
+  return p.jogos.map(j=>`${j.qtd} jogo${j.qtd>1?'s':''} de ${j.k} dezenas`).join(' + ');
 }
 
 /* dados válidos */
@@ -454,8 +459,14 @@ function render(){
   $('mPess').textContent=apostas.length;$('mCotas').textContent=apostas.reduce((s,a)=>s+a.cotas,0);
 
   const p=plano(conf);
-  const li=[`Arrecadado: <b>${brl(conf)}</b>`,`Com isso fazemos: <b>${planoTxt(p)}</b>`];
-  if(p.n)li.push(`Sobra: ${brl(p.sobra)}`,`Chance de acertar a sena: <b>${chance(p.combos)}</b>`);
+  let cas='';
+  if(p.n){
+    let rest=conf;
+    cas=`<ol class="cascata">${p.jogos.map(j=>{const v=j.qtd*preco(j.k);rest-=v;
+      return`<li><b>${j.qtd} jogo${j.qtd>1?'s':''} de ${j.k} dezenas</b><span>${j.qtd>1?`${j.qtd} × ${brl(preco(j.k))} = `:''}${brl(v)} · restam ${brl(rest)}</span></li>`}).join('')}</ol>`;
+  }
+  const li=[`Arrecadado: <b>${brl(conf)}</b>`,p.n?`Com isso fazemos, em cascata:${cas}`:'Com isso fazemos: <b>ainda não dá para nenhum jogo</b>'];
+  if(p.n)li.push(`Sobra: ${brl(p.sobra)}`,`Chance de acertar a sena: <b>${chance(p.combos)}</b> <small class="hint">(${int(p.combos)} combinações, se os jogos não se repetirem)</small>`);
   $('plan').innerHTML=li.map(x=>`<li>${x}</li>`).join('');
   const pp=plano(prev);
   $('planPrev').textContent=prev>conf?`Se todos os pendentes pagarem (${brl(prev)}): ${planoTxt(pp)}.`:'';
